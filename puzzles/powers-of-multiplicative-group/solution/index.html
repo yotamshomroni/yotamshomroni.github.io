@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Powers of the multiplicative group (solution) | Yotam Shomroni</title>
+<meta name="description" content="Yotam Shomroni: mathematics, music and puzzles.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<script defer src="../../../assets/katex/katex.min.js"></script>
+<script defer src="../../../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../../../assets/site.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../../">Yotam Shomroni</a>
+  <nav><a href="../../../">Home</a><a href="../../../research/">Research</a><a href="../../../talks/">Talks</a><a href="../../../music/">Music</a><a href="../../../puzzles/" aria-current="page">Puzzles</a></nav>
+</header>
+<main>
+
+<p class="crumb"><a href="../../../puzzles/#powers-of-multiplicative-group">&larr; All puzzles</a></p>
+<h1>Powers of the multiplicative group</h1>
+<section class="statement"><h2>Puzzle</h2><p>Let $\mathbb{F}$ be a field with $\operatorname{char}\mathbb{F}\neq 2$. Prove that if $(\mathbb{F}^\times)^n\cong(\mathbb{F}^\times)^m$ as groups, then $n=m$.</p>
+<p>Show that this is false for some field of characteristic $2$.</p>
+</section>
+<section class="solution"><h2>Solution</h2><p><strong>Characteristic $\neq2$.</strong> In a field, $x^2=1$ has exactly the solutions $\pm1$, and $1\neq-1$. So the equation $x^2=1$ has exactly $2^n$ solutions in $(\mathbb{F}^\times)^n$. An isomorphism maps solutions to solutions, so $2^n=2^m$.</p>
+<p><strong>Characteristic $2$.</strong> Let $\mathbb{F}=\mathbb{F}_2(t)$. The ring $\mathbb{F}_2[t]$ has unique factorization and its only unit is $1$. So every non-zero element of $\mathbb{F}$ is, in a unique way, a product $\prod_f f^{e_f}$ with $e_f\in\mathbb{Z}$, where $f$ runs over the irreducible polynomials and almost all $e_f$ are $0$. Thus $\mathbb{F}^\times$ is a free abelian group with a countably infinite basis, and $(\mathbb{F}^\times)^n\cong\mathbb{F}^\times$ for every $n\ge1$. $\blacksquare$</p>
+</section>
+
+</main>
+<footer>
+  <p>&copy; 2026 Yotam Shomroni</p>
+</footer>
+</body>
+</html>

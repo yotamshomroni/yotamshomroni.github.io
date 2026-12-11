@@ -1,0 +1,31 @@
+# General settings for the site.
+name: Yotam Shomroni
+domain: yotamshomroni.com
+
+# false: search engines are asked not to index the site (before launch).
+launched: false
+
+# The address is never written in the pages. A small script builds it
+# when a visitor presses "Show email address".
+email_user: contact
+email_domain: yotamshomroni.com
+
+# Photos for the home page (files in assets/img/). Leave empty for none.
+photos: []
+#  - file: yotam-talk.jpg
+#    caption: Talk at ...
+
+bio: |
+  <p>I am a PhD student in mathematics at the Weizmann Institute of Science, advised by <a href="https://ma.huji.ac.il/~alexlub/">Alexander Lubotzky</a>. I did my M.Sc. at Tel Aviv University with <a href="https://sites.google.com/site/doronpuder/">Doron Puder</a>.</p>
+  <p>I work in combinatorial and geometric group theory: word measures on finite and compact groups, stable invariants of words and subgroups of free groups, Stallings core graphs, and expander graphs.</p>
+  <p>I also compose music and play the piano.</p>
+
+cv:
+  - PhD in Mathematics, Weizmann Institute of Science, 2025&ndash;present. Advisor&#58; Alexander Lubotzky.
+  - M.Sc. in Mathematics, Tel Aviv University, 2020&ndash;2021, with highest honors. Advisor&#58; Doron Puder.
+  - B.Sc. in Mathematics and Computer Science, Tel Aviv University, 2014&ndash;2016, with high honors (completed in two years, in the Arazim program).
+
+address: Faculty of Mathematics and Computer Science, Weizmann Institute of Science, Rehovot, Israel
+
+links:
+  - {label: arXiv, url: "https://arxiv.org/a/shomroni_y_1"}

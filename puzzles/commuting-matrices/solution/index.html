@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Many commuting matrices (solution) | Yotam Shomroni</title>
+<meta name="description" content="Yotam Shomroni: mathematics, music and puzzles.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<script defer src="../../../assets/katex/katex.min.js"></script>
+<script defer src="../../../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../../../assets/site.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../../">Yotam Shomroni</a>
+  <nav><a href="../../../">Home</a><a href="../../../research/">Research</a><a href="../../../talks/">Talks</a><a href="../../../music/">Music</a><a href="../../../puzzles/" aria-current="page">Puzzles</a></nav>
+</header>
+<main>
+
+<p class="crumb"><a href="../../../puzzles/#commuting-matrices">&larr; All puzzles</a></p>
+<h1>Many commuting matrices</h1>
+<section class="statement"><h2>Puzzle</h2><p>What is the largest number of linearly independent, pairwise commuting $n\times n$ matrices over a field $\mathbb{F}$?</p>
+</section>
+<section class="solution"><h2>Solution</h2><p><strong>Answer:</strong> $\lfloor n^2/4\rfloor+1$.</p>
+<p><strong>Construction.</strong> Let $a=\lfloor n/2\rfloor$ and $b=\lceil n/2\rceil$. Consider the matrices
+$$\begin{pmatrix}\lambda I_a & A\\ 0 & \lambda I_b\end{pmatrix},\qquad \lambda\in\mathbb{F},\ A\in M_{a\times b}(\mathbb{F}).$$
+They form a vector space of dimension $ab+1=\lfloor n^2/4\rfloor+1$. The product of the off-diagonal parts of any two of them is $0$, so any two of them commute.</p>
+<p><strong>Upper bound.</strong> This is a theorem of Schur (1905) over $\mathbb{C}$, extended to all fields by Jacobson (1944). A short proof is in M. Mirzakhani, <a href="https://www.famaf.unc.edu.ar/~fantino/algebraIII/mirzakhani1998.pdf">A simple proof of a theorem of Schur</a>, Amer. Math. Monthly 105 (1998). $\blacksquare$</p>
+</section>
+
+</main>
+<footer>
+  <p>&copy; 2026 Yotam Shomroni</p>
+</footer>
+</body>
+</html>

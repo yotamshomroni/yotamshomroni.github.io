@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the complement of a subgroup is one conjugacy class (solution) | Yotam Shomroni</title>
+<meta name="description" content="Yotam Shomroni: mathematics, music and puzzles.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<script defer src="../../../assets/katex/katex.min.js"></script>
+<script defer src="../../../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../../../assets/site.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../../">Yotam Shomroni</a>
+  <nav><a href="../../../">Home</a><a href="../../../research/">Research</a><a href="../../../talks/">Talks</a><a href="../../../music/">Music</a><a href="../../../puzzles/" aria-current="page">Puzzles</a></nav>
+</header>
+<main>
+
+<p class="crumb"><a href="../../../puzzles/#complement-one-class">&larr; All puzzles</a></p>
+<h1>When the complement of a subgroup is one conjugacy class</h1>
+<section class="statement"><h2>Puzzle</h2><p>Let $H$ be a proper subgroup of a finite group $G$, and assume that all the elements of $G\setminus H$ are conjugate in $G$. Prove that $|G|\equiv 2 \pmod 4$.</p>
+<p><strong>Bonus.</strong> Let $c(\cdot)$ be the number of conjugacy classes. Prove that $c(G)+c(H)\equiv 0\pmod 3$.</p>
+</section>
+<section class="solution"><h2>Solution</h2><p><strong>Step 1: $[G:H]=2$.</strong> The set $G\setminus H$ is one conjugacy class, so its size divides $|G|$. Write $|G|=k|H|$ with $k\ge 2$. Then $(k-1)|H|$ divides $k|H|$, so $k-1$ divides $k$, and $k=2$. Thus $H$ is normal and $|G\setminus H|=|H|=|G|/2$.</p>
+<p><strong>Step 2: an involution with a small centralizer.</strong> Take $g\in G\setminus H$. By the orbit-stabilizer theorem,
+$$|C_G(g)|=\frac{|G|}{|G\setminus H|}=2 .$$
+Since $g\in C_G(g)$ and $g\neq1$, we get $C_G(g)=\{1,g\}$. Also $g^2\in C_G(g)$ and $g^2\neq g$, so $g^2=1$. Since $g\notin H$, the only element of $H$ that commutes with $g$ is $1$.</p>
+<p><strong>Step 3: $|H|$ is odd.</strong> Let $\alpha(h)=ghg^{-1}$. Since $H$ is normal and $g^2=1$, $\alpha$ is a permutation of $H$ with $\alpha\circ\alpha=\mathrm{id}$. By Step 2 its only fixed point is $1$. Thus $H\setminus\{1\}$ splits into pairs $\{h,\alpha(h)\}$ with $h\neq\alpha(h)$, and $|H|-1$ is even. So $|G|=2|H|\equiv 2\pmod 4$.</p>
+<p><strong>Bonus, Step 4: $H$ is abelian and $\alpha(h)=h^{-1}$.</strong> The map $h\mapsto h^{-1}\alpha(h)$ is injective: if $h^{-1}\alpha(h)=k^{-1}\alpha(k)$, then $kh^{-1}=\alpha(k)\alpha(h)^{-1}=\alpha(kh^{-1})$, so $kh^{-1}=1$. Since $H$ is finite, every element of $H$ has the form $x=h^{-1}\alpha(h)$, and then
+$$\alpha(x)=\alpha(h)^{-1}\,h=x^{-1}.$$
+So $\alpha$ inverts every element. For $x,y\in H$ this gives $(xy)^{-1}=\alpha(xy)=\alpha(x)\alpha(y)=x^{-1}y^{-1}=(yx)^{-1}$, so $xy=yx$.</p>
+<p><strong>Bonus, Step 5: counting.</strong> Let $m=|H|$, which is odd. Since $H$ is abelian, $c(H)=m$. Conjugation by elements of $H$ is trivial on $H$, and conjugation by elements of $gH$ is $\alpha$, which is inversion. So the conjugacy classes of $G$ inside $H$ are $\{1\}$ and the $(m-1)/2$ pairs $\{h,h^{-1}\}$ with $h\neq1$. Together with the class $G\setminus H$,
+$$c(G)=1+\frac{m-1}{2}+1=\frac{m+3}{2},\qquad c(G)+c(H)=\frac{3(m+1)}{2}\equiv 0\pmod 3 .$$
+$\blacksquare$</p>
+<p><strong>Remark.</strong> The congruence $c(G)\equiv c(H)\pmod 3$ is false: for the dihedral group of order $10$ and its rotation subgroup, $c(G)=4$ and $c(H)=5$.</p>
+</section>
+
+</main>
+<footer>
+  <p>&copy; 2026 Yotam Shomroni</p>
+</footer>
+</body>
+</html>

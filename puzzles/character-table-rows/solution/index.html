@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Row sums of the character table (solution) | Yotam Shomroni</title>
+<meta name="description" content="Yotam Shomroni: mathematics, music and puzzles.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<script defer src="../../../assets/katex/katex.min.js"></script>
+<script defer src="../../../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../../../assets/site.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../../">Yotam Shomroni</a>
+  <nav><a href="../../../">Home</a><a href="../../../research/">Research</a><a href="../../../talks/">Talks</a><a href="../../../music/">Music</a><a href="../../../puzzles/" aria-current="page">Puzzles</a></nav>
+</header>
+<main>
+
+<p class="crumb"><a href="../../../puzzles/#character-table-rows">&larr; All puzzles</a></p>
+<h1>Row sums of the character table</h1>
+<section class="statement"><h2>Puzzle</h2><p>Let $G$ be a finite group and let $\chi$ be an irreducible character of $G$. Prove that the sum of the row of $\chi$ in the character table is a non-negative integer:</p>
+$$\sum_{C}\chi(g_C)\in\mathbb{Z}_{\ge 0},$$
+<p>where $C$ runs over the conjugacy classes of $G$ and $g_C\in C$.</p>
+</section>
+<section class="solution"><h2>Solution</h2><p>Let $G$ act on itself by conjugation, and let $\pi$ be the character of this permutation representation. Then $\pi(g)$ is the number of elements that commute with $g$, so $\pi(g)=|G|/|C|$ when $g\in C$. Thus
+$$\langle\pi,\chi\rangle=\frac{1}{|G|}\sum_{g\in G}\pi(g)\overline{\chi(g)}=\frac{1}{|G|}\sum_{C}|C|\cdot\frac{|G|}{|C|}\,\overline{\chi(g_C)}=\overline{\sum_C\chi(g_C)} .$$
+The number $\langle\pi,\chi\rangle$ is the multiplicity of $\chi$ in $\pi$, so it is a non-negative integer. Thus the sum is equal to its complex conjugate, and it is the same non-negative integer. $\blacksquare$</p>
+</section>
+
+</main>
+<footer>
+  <p>&copy; 2026 Yotam Shomroni</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epimorphisms of finite groups (solution) | Yotam Shomroni</title>
+<meta name="description" content="Yotam Shomroni: mathematics, music and puzzles.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<script defer src="../../../assets/katex/katex.min.js"></script>
+<script defer src="../../../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../../../assets/site.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../../">Yotam Shomroni</a>
+  <nav><a href="../../../">Home</a><a href="../../../research/">Research</a><a href="../../../talks/">Talks</a><a href="../../../music/">Music</a><a href="../../../puzzles/" aria-current="page">Puzzles</a></nav>
+</header>
+<main>
+
+<p class="crumb"><a href="../../../puzzles/#epimorphisms">&larr; All puzzles</a></p>
+<h1>Epimorphisms of finite groups</h1>
+<section class="statement"><h2>Puzzle</h2><p>A homomorphism $f\colon A\to G$ of finite groups is an <em>epimorphism</em> if for every finite group $K$ and every two homomorphisms $\varphi,\psi\colon G\to K$,</p>
+$$\varphi\circ f=\psi\circ f \;\Longrightarrow\; \varphi=\psi .$$
+<p>Prove that every epimorphism of finite groups is surjective.</p>
+</section>
+<section class="solution"><h2>Solution</h2><p>Let $H=f(A)$ and assume $H\neq G$. Let $X$ be the set of left cosets of $H$ together with one new point $\infty$. The group $G$ acts on the cosets by left multiplication and fixes $\infty$. This gives a homomorphism $\varphi\colon G\to \mathrm{Sym}(X)$.</p>
+<p>Let $\sigma\in\mathrm{Sym}(X)$ be the transposition that swaps the coset $H$ and the point $\infty$, and let $\psi(g)=\sigma\,\varphi(g)\,\sigma$.</p>
+<ul>
+<li><strong>$\psi$ and $\varphi$ agree on $H$.</strong> For $h\in H$, $\varphi(h)$ fixes the coset $hH=H$ and the point $\infty$. Thus $\varphi(h)$ commutes with $\sigma$, and $\psi(h)=\varphi(h)$. Since $f$ takes values in $H$, $\varphi\circ f=\psi\circ f$.</li>
+<li><strong>$\psi\neq\varphi$.</strong> Take $g\notin H$. Then $\varphi(g)(\infty)=\infty$, but
+$$\psi(g)(\infty)=\sigma\big(\varphi(g)(H)\big)=\sigma(gH)=gH\neq\infty,$$
+because $gH\neq H$ and $\sigma$ fixes every coset other than $H$.</li>
+</ul>
+<p>This contradicts the assumption that $f$ is an epimorphism. Thus $H=G$. $\blacksquare$</p>
+</section>
+
+</main>
+<footer>
+  <p>&copy; 2026 Yotam Shomroni</p>
+</footer>
+</body>
+</html>

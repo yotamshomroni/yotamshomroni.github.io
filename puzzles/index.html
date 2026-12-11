@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puzzles | Yotam Shomroni</title>
+<meta name="description" content="Yotam Shomroni: mathematics, music and puzzles.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">Yotam Shomroni</a>
+  <nav><a href="../">Home</a><a href="../research/">Research</a><a href="../talks/">Talks</a><a href="../music/">Music</a><a href="../puzzles/" aria-current="page">Puzzles</a></nav>
+</header>
+<main>
+
+<h1>Puzzles</h1>
+<section><h2>Groups</h2><article class="puzzle" id="epimorphisms"><h3>Epimorphisms of finite groups</h3><p>A homomorphism $f\colon A\to G$ of finite groups is an <em>epimorphism</em> if for every finite group $K$ and every two homomorphisms $\varphi,\psi\colon G\to K$,</p>
+$$\varphi\circ f=\psi\circ f \;\Longrightarrow\; \varphi=\psi .$$
+<p>Prove that every epimorphism of finite groups is surjective.</p>
+<p class="sol-link"><a href="epimorphisms/solution/">Solution</a></p></article><article class="puzzle" id="class-representatives-generate"><h3>Representatives of conjugacy classes generate</h3><p>Let $G$ be a finite group, and let $g_1,\dots,g_k$ be representatives of its conjugacy classes. Prove that $g_1,\dots,g_k$ generate $G$. Find an infinite group without this property.</p>
+<p class="sol-link"><a href="class-representatives-generate/solution/">Solution</a></p></article><article class="puzzle" id="subgroup-with-more"><h3>A subgroup with more automorphisms and more conjugacy classes</h3><p>Find a finite group $G$ and a subgroup $H\le G$ such that</p>
+<ol>
+<li>$H$ has more automorphisms than $G$, and</li>
+<li>$H$ has more conjugacy classes than $G$.</li>
+</ol>
+<p class="sol-link"><a href="subgroup-with-more/solution/">Solution</a></p></article><article class="puzzle" id="black-box-abelian"><h3>Testing commutativity of a black-box group</h3><p>A finite group $G$ is given as a black box: you can multiply two elements, invert an element, and test whether two elements are equal. You are given generators $g_1,\dots,g_n$ of $G$.</p>
+<p>Find a randomized test that uses $O(n)$ operations, always says "abelian" if $G$ is abelian, and says "not abelian" with probability at least $1/4$ if $G$ is not abelian.</p>
+<p>(To check all the commutators $[g_i,g_j]$ takes about $n^2$ operations.)</p>
+<p class="sol-link"><a href="black-box-abelian/solution/">Solution</a></p></article><article class="puzzle" id="complement-one-class"><h3>When the complement of a subgroup is one conjugacy class</h3><p>Let $H$ be a proper subgroup of a finite group $G$, and assume that all the elements of $G\setminus H$ are conjugate in $G$. Prove that $|G|\equiv 2 \pmod 4$.</p>
+<p><strong>Bonus.</strong> Let $c(\cdot)$ be the number of conjugacy classes. Prove that $c(G)+c(H)\equiv 0\pmod 3$.</p>
+<p class="sol-link"><a href="complement-one-class/solution/">Solution</a></p></article></section><section><h2>Representations</h2><article class="puzzle" id="character-table-rows"><h3>Row sums of the character table</h3><p>Let $G$ be a finite group and let $\chi$ be an irreducible character of $G$. Prove that the sum of the row of $\chi$ in the character table is a non-negative integer:</p>
+$$\sum_{C}\chi(g_C)\in\mathbb{Z}_{\ge 0},$$
+<p>where $C$ runs over the conjugacy classes of $G$ and $g_C\in C$.</p>
+<p class="sol-link"><a href="character-table-rows/solution/">Solution</a></p></article></section><section><h2>Linear algebra</h2><article class="puzzle" id="commuting-matrices"><h3>Many commuting matrices</h3><p>What is the largest number of linearly independent, pairwise commuting $n\times n$ matrices over a field $\mathbb{F}$?</p>
+<p class="sol-link"><a href="commuting-matrices/solution/">Solution</a></p></article><article class="puzzle" id="matrix-ring-homomorphisms"><h3>Homomorphisms between matrix rings</h3><p>Let $\mathbb{F}$ be a field and $k,n\ge1$. Prove that there is a ring homomorphism $M_k(\mathbb{F})\to M_n(\mathbb{F})$ that maps $I_k$ to $I_n$ if and only if $k$ divides $n$.</p>
+<p class="sol-link"><a href="matrix-ring-homomorphisms/solution/">Solution</a></p></article></section><section><h2>Fields</h2><article class="puzzle" id="powers-of-multiplicative-group"><h3>Powers of the multiplicative group</h3><p>Let $\mathbb{F}$ be a field with $\operatorname{char}\mathbb{F}\neq 2$. Prove that if $(\mathbb{F}^\times)^n\cong(\mathbb{F}^\times)^m$ as groups, then $n=m$.</p>
+<p>Show that this is false for some field of characteristic $2$.</p>
+<p class="sol-link"><a href="powers-of-multiplicative-group/solution/">Solution</a></p></article><article class="puzzle" id="general-linear-groups"><h3>General linear groups of different sizes</h3><p>Let $\mathbb{F}$ be any field and $n,m\ge 1$. Prove that if $\mathrm{GL}_n(\mathbb{F})\cong\mathrm{GL}_m(\mathbb{F})$ as groups, then $n=m$.</p>
+<p class="sol-link"><a href="general-linear-groups/solution/">Solution</a></p></article></section>
+
+</main>
+<footer>
+  <p>&copy; 2026 Yotam Shomroni</p>
+</footer>
+</body>
+</html>

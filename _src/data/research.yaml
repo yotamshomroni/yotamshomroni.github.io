@@ -1,0 +1,149 @@
+# Papers, newest first. Fields:
+#   id: short name used by the talks below
+#   title, coauthors (list), note (optional line under the authors)
+#   versions: list of {label, year, url}: the arXiv version and the journal version
+
+papers:
+  - id: expansion-powers
+    title: Expansion in powers of simple groups of Lie type
+    coauthors: [Alexander Lubotzky]
+    versions:
+      - {label: arXiv, year: 2026, url: "https://arxiv.org/abs/2611.21492"}
+
+  - id: phn
+    title: Probabilistic Hanna Neumann Conjectures
+    coauthors: []
+    versions:
+      - {label: arXiv, year: 2025, url: "https://arxiv.org/abs/2601.00053"}
+
+  - id: stable-invariants-2
+    title: "Stable Invariants of Words from Random Matrices II: Formulas and Extensions"
+    coauthors: [Doron Puder]
+    versions:
+      - {label: arXiv, year: 2025, url: "https://arxiv.org/abs/2509.17271"}
+
+  - id: stable-invariants-1
+    title: Stable Invariants of Words from Random Matrices
+    coauthors: [Doron Puder]
+    note: With an appendix joint with Danielle Ernst-West and Matan Seidel.
+    versions:
+      - {label: arXiv, year: 2023, url: "https://arxiv.org/abs/2311.17733"}
+      - {label: "Forum of Mathematics, Sigma", year: 2026, url: "https://doi.org/10.1017/fms.2026.10304"}
+
+  - id: wreath-2
+    title: Word Measures on Wreath Products II
+    coauthors: []
+    versions:
+      - {label: arXiv, year: 2023, url: "https://arxiv.org/abs/2311.11316"}
+      - {label: "Journal of the London Mathematical Society", year: 2026, url: "https://doi.org/10.1112/jlms.70774"}
+
+  - id: ring-stable-characters
+    title: "The ring of stable characters over GL<sub>•</sub>(q)"
+    coauthors: [Danielle Ernst-West, Doron Puder]
+    versions:
+      - {label: arXiv, year: 2024, url: "https://arxiv.org/abs/2409.16571"}
+      - {label: "Journal of Algebra 682, 380–412", year: 2025, url: "https://doi.org/10.1016/j.jalgebra.2025.05.031"}
+
+  - id: wreath-1
+    title: Word Measures on Wreath Products I
+    coauthors: []
+    versions:
+      - {label: arXiv, year: 2023, url: "https://arxiv.org/abs/2305.11285"}
+      - {label: "Israel Journal of Mathematics 270, 131–184", year: 2025, url: "https://doi.org/10.1007/s11856-025-2776-4"}
+
+in_preparation:
+  - id: freely-separated
+    title: Independent Words are Freely Separated
+    coauthors: [Noam Ta Shma]
+
+# Talks, newest first. Fields: date (YYYY-MM-DD or YYYY-MM), title, event, place,
+# paper (id from above, optional), kind (research or expository),
+# links: list of {label, url}. Labels: Announcement, Slides, Recording, Notes.
+talks:
+  - date: 2026-11-23
+    title: Sofic approximations of Kazhdan groups are unions of expanders
+    event: Midrasha learning seminar
+    place: Weizmann Institute
+    kind: expository
+    links: []
+
+  - date: 2026-07
+    title: Independent Words are Freely Separated (short talk)
+    event: "LMS–HIMR Research School: Growth and Expansion in Groups"
+    place: University of Warwick
+    paper: freely-separated
+    kind: research
+    links:
+      - {label: Slides, url: "https://warwick.ac.uk/fac/sci/maths/research/events/2025-2026/lms-summer-school-2026/gong-show-talks/word_separation-5.pdf"}
+
+  - date: 2026-06
+    title: Independent Words are Freely Separated
+    event: Conference in honor of Alexander Lubotzky
+    place: Israel Institute for Advanced Studies, Jerusalem
+    paper: freely-separated
+    kind: research
+    links:
+      - {label: Slides, url: "files/talks/2026-06-iias-freely-separated-slides.pdf"}
+      - {label: Recording, url: "https://www.youtube.com/watch?v=SYtuGF4PsEM"}
+
+  - date: 2026-06-04
+    title: Expansion in Random Schreier Graphs
+    event: Expanders Seminar
+    place: Hebrew University of Jerusalem
+    kind: expository
+    links:
+      - {label: Notes, url: "files/talks/2026-06-04-huji-expanders-notes.pdf"}
+
+  - date: 2026-05-28
+    title: Probabilistic Hanna Neumann Conjectures
+    event: Haifa "Cable Car" Algebra Seminar
+    place: Technion
+    paper: phn
+    kind: research
+    links:
+      - {label: Announcement, url: "https://math.technion.ac.il/en/events/categories/algebra-seminar/"}
+      - {label: Slides, url: "files/talks/2026-05-28-haifa-phn-slides.pdf"}
+
+  - date: 2026-01-19
+    title: Probabilistic Hanna Neumann Conjectures
+    event: Midrasha research seminar
+    place: Weizmann Institute
+    paper: phn
+    kind: research
+    links:
+      - {label: Seminar page, url: "https://www.weizmann.ac.il/math/GTM/"}
+      - {label: Slides, url: "files/talks/2026-01-19-weizmann-phn-slides.pdf"}
+      - {label: Recording, url: "https://www.youtube.com/watch?v=jelNC8mmuZs"}
+
+  - date: 2025-07-07
+    title: Probabilistic Hanna Neumann Conjectures
+    event: IMU Student Talks Day
+    place: Bar-Ilan University
+    paper: phn
+    kind: research
+    links:
+      - {label: Slides, url: "files/talks/2025-07-07-imu-phn-slides.pdf"}
+
+  - date: 2025-06-12
+    title: Probabilistic Hanna Neumann Conjectures
+    event: Probability and Ergodic Theory Seminar
+    place: Ben-Gurion University
+    paper: phn
+    kind: research
+    links:
+      - {label: Announcement, url: "https://math.bgu.ac.il/en/research/spring2025/seminars/bgu-probability-and-ergodic-theory-pet-seminar/meetings/2025-06-12"}
+
+  - date: 2025-01-16
+    title: The characters of the infinite symmetric group
+    event: Learning seminar
+    place: Tel Aviv University
+    kind: expository
+    links: []
+
+  - date: 2023-01-26
+    title: Word Measures on Wreath Products
+    event: Word Measures Seminar
+    place: Tel Aviv University
+    paper: wreath-1
+    kind: research
+    links: []

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homomorphisms between matrix rings (solution) | Yotam Shomroni</title>
+<meta name="description" content="Yotam Shomroni: mathematics, music and puzzles.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<script defer src="../../../assets/katex/katex.min.js"></script>
+<script defer src="../../../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../../../assets/site.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../../">Yotam Shomroni</a>
+  <nav><a href="../../../">Home</a><a href="../../../research/">Research</a><a href="../../../talks/">Talks</a><a href="../../../music/">Music</a><a href="../../../puzzles/" aria-current="page">Puzzles</a></nav>
+</header>
+<main>
+
+<p class="crumb"><a href="../../../puzzles/#matrix-ring-homomorphisms">&larr; All puzzles</a></p>
+<h1>Homomorphisms between matrix rings</h1>
+<section class="statement"><h2>Puzzle</h2><p>Let $\mathbb{F}$ be a field and $k,n\ge1$. Prove that there is a ring homomorphism $M_k(\mathbb{F})\to M_n(\mathbb{F})$ that maps $I_k$ to $I_n$ if and only if $k$ divides $n$.</p>
+</section>
+<section class="solution"><h2>Solution</h2><p><strong>If $k\mid n$:</strong> the map $A\mapsto A\otimes I_{n/k}$ (the block diagonal matrix with $n/k$ copies of $A$) is such a homomorphism.</p>
+<p><strong>If such a homomorphism $\varphi$ exists:</strong> let $E_i\in M_k(\mathbb{F})$ be the matrix with $1$ at position $(i,i)$ and $0$ elsewhere, and let $M_i=\varphi(E_i)$. The matrices $E_i$ satisfy:</p>
+<ul>
+<li>$E_i^2=E_i$;</li>
+<li>$E_iE_j=0$ for $i\neq j$;</li>
+<li>$E_1+\dots+E_k=I_k$;</li>
+<li>all $E_i$ are conjugate by permutation matrices.</li>
+</ul>
+<p>A unital ring homomorphism keeps these properties, so the $M_i$ also have them. Since $M_i^2=M_i$ and the polynomial $t^2-t$ has distinct roots, each $M_i$ is diagonalizable with eigenvalues in $\{0,1\}$. The $M_i$ commute, so they are diagonalizable at the same time. In such a basis, let $S_i$ be the set of positions where $M_i$ has the entry $1$. Then the sets $S_i$ are pairwise disjoint (because $M_iM_j=0$), their union is $\{1,\dots,n\}$ (because $\sum M_i=I_n$), and they have the same size $d$ (because the $M_i$ are conjugate). Thus $n=kd$. $\blacksquare$</p>
+</section>
+
+</main>
+<footer>
+  <p>&copy; 2026 Yotam Shomroni</p>
+</footer>
+</body>
+</html>

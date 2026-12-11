@@ -1,0 +1,365 @@
+#!/usr/bin/env python3
+"""Build the static site from the files in _src/data.
+
+Usage:
+    python3 _src/build.py                 # writes the site into the repository root
+    python3 _src/build.py --preview DIR   # writes a copy with explicit index.html links
+
+Needs: Python 3 and PyYAML (pip install pyyaml).
+"""
+import datetime as dt
+import html
+import os
+import shutil
+import sys
+
+import yaml
+
+SRC = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(SRC)
+DATA = os.path.join(SRC, "data")
+
+MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+          "August", "September", "October", "November", "December"]
+
+
+def load(name):
+    with open(os.path.join(DATA, name), encoding="utf-8") as f:
+        return yaml.safe_load(f) or {}
+
+
+def fmt_date(d):
+    s = str(d)
+    parts = s.split("-")
+    if len(parts) == 3:
+        return f"{int(parts[2])} {MONTHS[int(parts[1]) - 1]} {parts[0]}"
+    if len(parts) == 2:
+        return f"{MONTHS[int(parts[1]) - 1]} {parts[0]}"
+    return s
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+class Site:
+    def __init__(self, out, preview):
+        self.out = out
+        self.preview = preview
+        self.site = load("site.yaml")
+        self.research = load("research.yaml")
+        self.music = load("music.yaml")
+        self.puzzles = load("puzzles.yaml") or []
+        self.drafts = {}
+        if preview:
+            dpath = os.path.join(SRC, "drafts", "music.yaml")
+            if os.path.exists(dpath):
+                with open(dpath, encoding="utf-8") as f:
+                    self.drafts = yaml.safe_load(f) or {}
+
+    # ---- helpers -------------------------------------------------------
+    def link(self, depth, target):
+        """Relative link from a page at `depth` folders below the root to `target` ('' = home)."""
+        prefix = "../" * depth
+        if target == "":
+            path = prefix if prefix else "./"
+        else:
+            path = prefix + target + "/"
+        if self.preview:
+            path = (path if path != "./" else "") + "index.html"
+        return path
+
+    def asset(self, depth, name):
+        return "../" * depth + "assets/" + name
+
+    def write(self, rel_dir, body, title, depth, active, math=False, description=None):
+        nav_items = [("", "Home"), ("research", "Research"), ("talks", "Talks"),
+                     ("music", "Music"), ("puzzles", "Puzzles")]
+        nav = "".join(
+            f'<a href="{self.link(depth, t)}"{" aria-current=\"page\"" if t == active else ""}>{n}</a>'
+            for t, n in nav_items)
+        name = esc(self.site["name"])
+        full_title = name if title == name else f"{esc(title)} | {name}"
+        desc = esc(description or f"{self.site['name']}: mathematics, music and puzzles.")
+        katex = ""
+        if math:
+            katex = (
+                f'<link rel="stylesheet" href="{self.asset(depth, "katex/katex.min.css")}">\n'
+                f'<script defer src="{self.asset(depth, "katex/katex.min.js")}"></script>\n'
+                f'<script defer src="{self.asset(depth, "katex/contrib/auto-render.min.js")}"></script>\n'
+            )
+        robots = "" if self.site.get("launched") or self.preview else '\n<meta name="robots" content="noindex">'
+        search = ""
+        if self.preview:
+            search = ('\n<meta name="claude:search" content="Preview of a personal academic website for a mathematician: '
+                      'papers with arXiv and journal links, talks, music, and math puzzles with solutions on separate pages. '
+                      'Plain serif layout with a top navigation bar. Also called a homepage or academic site.">')
+        page = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{full_title}</title>
+<meta name="description" content="{desc}">{search}{robots}
+<link rel="stylesheet" href="{self.asset(depth, 'style.css')}">
+<link rel="icon" href="{self.asset(depth, 'favicon.svg')}" type="image/svg+xml">
+{katex}<script defer src="{self.asset(depth, 'site.js')}"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{self.link(depth, '')}">{name}</a>
+  <nav>{nav}</nav>
+</header>
+<main>
+{body}
+</main>
+<footer>
+  <p>&copy; {dt.date.today().year} {name}</p>
+</footer>
+</body>
+</html>
+"""
+        d = os.path.join(self.out, rel_dir)
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+            f.write(page)
+
+    # ---- pieces ----------------------------------------------------------
+    def email_block(self):
+        return ('<p class="email"><button type="button" class="reveal" data-email>Show email address</button>'
+                '<noscript> (turn on JavaScript to see the address)</noscript></p>')
+
+    def paper_by_id(self):
+        d = {}
+        for p in self.research.get("papers", []) + self.research.get("in_preparation", []):
+            d[p["id"]] = p
+        return d
+
+    def talks_for(self, pid):
+        return [t for t in self.research.get("talks", []) if t.get("paper") == pid]
+
+    def talk_line(self, t, with_title=True, depth=1):
+        def href(u):
+            return u if u.startswith("http") else "../" * depth + u
+        links = " ".join(f'<a href="{esc(href(l["url"]))}">{esc(l["label"])}</a>' for l in t.get("links", []))
+        title = f'<span class="t-title">{esc(t["title"])}</span>. ' if with_title else ""
+        where = esc(t["event"]) + (", " + esc(t["place"]) if t.get("place") else "")
+        return (f'<li><span class="t-date">{fmt_date(t["date"])}</span> '
+                f'<span class="t-body">{title}{where}.'
+                f'{" <span class=\"t-links\">" + links + "</span>" if links else ""}</span></li>')
+
+    def authors(self, p):
+        co = p.get("coauthors") or []
+        if not co:
+            return ""
+        if len(co) == 1:
+            return "with " + esc(co[0])
+        return "with " + ", ".join(esc(c) for c in co[:-1]) + " and " + esc(co[-1])
+
+    def paper_html(self, p):
+        title = p["title"]  # may contain <sub>
+        versions = p.get("versions", [])
+        url = versions[0]["url"] if versions else None
+        h = f'<a href="{esc(url)}">{title}</a>' if url else title
+        authors = self.authors(p)
+        vers = " · ".join(f'<a href="{esc(v["url"])}">{esc(v["label"])}</a> ({esc(v["year"])})' for v in versions)
+        talks = self.talks_for(p["id"])
+        talks_html = ""
+        if talks:
+            items = "".join(self.talk_line(t, with_title=False) for t in talks)
+            talks_html = f'<details class="talks"><summary>Talks on this paper ({len(talks)})</summary><ul>{items}</ul></details>'
+        note = f'<p class="note">{esc(p["note"])}</p>' if p.get("note") else ""
+        return (f'<article class="paper"><h3>{h}</h3>'
+                f'{"<p class=\"meta\">" + authors + "</p>" if authors else ""}{note}'
+                f'{"<p class=\"links\">" + vers + "</p>" if vers else ""}'
+                f'{talks_html}</article>')
+
+    # ---- pages -----------------------------------------------------------
+    def home(self):
+        s = self.site
+        photos = ""
+        if s.get("photos"):
+            figs = "".join(
+                f'<figure><img src="assets/img/{esc(ph["file"])}" alt="{esc(s["name"])}" loading="lazy">'
+                f'{"<figcaption>" + esc(ph["caption"]) + "</figcaption>" if ph.get("caption") else ""}</figure>'
+                for ph in s["photos"])
+            photos = f'<div class="photos">{figs}</div>'
+        cv = "".join(f"<li>{c}</li>" for c in s.get("cv", []))
+        links = " · ".join(f'<a href="{esc(l["url"])}">{esc(l["label"])}</a>' for l in s.get("links", []))
+        body = f"""
+<section class="intro">
+  <h1>{esc(s['name'])}</h1>
+  {photos}
+  {s.get('bio', '')}
+</section>
+<section>
+  <h2>Contact</h2>
+  {self.email_block()}
+  <p class="address">{esc(s.get('address', ''))}</p>
+  {'<p>' + links + '</p>' if links else ''}
+</section>
+<section>
+  <h2>Education</h2>
+  <ul class="plain">{cv}</ul>
+</section>
+"""
+        self.write("", body, s["name"], 0, "", description=f"{s['name']}, mathematician at the Weizmann Institute of Science.")
+
+    def research_page(self):
+        papers = "".join(self.paper_html(p) for p in self.research.get("papers", []))
+        prep = ""
+        for p in self.research.get("in_preparation", []):
+            talks = self.talks_for(p["id"])
+            items = "".join(self.talk_line(t, with_title=False) for t in talks)
+            prep += (f'<article class="paper"><h3>{p["title"]}</h3><p class="meta">{self.authors(p)}</p>'
+                     f'{"<details class=\"talks\"><summary>Talks (" + str(len(talks)) + ")</summary><ul>" + items + "</ul></details>" if talks else ""}'
+                     f'</article>')
+        body = f"""
+<h1>Research</h1>
+<section>
+  <h2>Papers and preprints</h2>
+  {papers}
+</section>
+{'<section><h2>In preparation</h2>' + prep + '</section>' if prep else ''}
+"""
+        self.write("research", body, "Research", 1, "research")
+
+    def talks_page(self):
+        talks = self.research.get("talks", [])
+        papers = self.paper_by_id()
+        res = "".join(self.talk_line(t) for t in talks if t.get("kind") == "research")
+        exp = "".join(self.talk_line(t) for t in talks if t.get("kind") == "expository")
+        body = f"""
+<h1>Talks</h1>
+<section><h2>Research talks</h2><ul class="talklist">{res}</ul></section>
+{'<section><h2>Expository talks</h2><ul class="talklist">' + exp + '</ul></section>' if exp else ''}
+"""
+        self.write("talks", body, "Talks", 1, "talks")
+
+    def piece_html(self, p, draft):
+        parts = []
+        meta = " · ".join(esc(x) for x in [p.get("role"), p.get("forces"), p.get("year")] if x)
+        if p.get("youtube"):
+            vid = esc(p["youtube"])
+            start = f"?start={int(p['start'])}" if p.get("start") else ""
+            parts.append(
+                f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{vid}{start}" '
+                f'title="{esc(p["title"])}" loading="lazy" allowfullscreen '
+                f'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe></div>')
+        links = []
+        if p.get("audio"):
+            parts.append(f'<audio controls preload="none" src="../files/music/{esc(p["audio"])}"></audio>')
+            links.append(f'<a href="../files/music/{esc(p["audio"])}" download>Download audio (MP3)</a>')
+        if p.get("score"):
+            links.append(f'<a href="../files/music/{esc(p["score"])}">Score (PDF)</a>')
+        if p.get("youtube"):
+            links.append(f'<a href="https://www.youtube.com/watch?v={esc(p["youtube"])}">YouTube</a>')
+        if links:
+            parts.append('<p class="links">' + " · ".join(links) + "</p>")
+        if p.get("manuscript"):
+            thumbs = "".join(
+                f'<a href="../files/music/manuscripts/{esc(m)}"><img src="../files/music/manuscripts/{esc(m)}" '
+                f'alt="Manuscript page {i + 1}" loading="lazy"></a>'
+                for i, m in enumerate(p["manuscript"]))
+            parts.append(f'<details><summary>Handwritten manuscript ({len(p["manuscript"])} pages)</summary>'
+                         f'<div class="manuscript">{thumbs}</div></details>')
+        note = f'<p>{esc(p["note"])}</p>' if p.get("note") else ""
+        badge = '<span class="draft">Draft, preview only</span>' if draft else ""
+        flag = f'<p class="flag">{esc(p["flag"])}</p>' if draft and p.get("flag") else ""
+        return (f'<article class="piece"><h3>{esc(p["title"])} {badge}</h3>'
+                f'{"<p class=\"meta\">" + meta + "</p>" if meta else ""}{flag}{note}{"".join(parts)}</article>')
+
+    def music_page(self):
+        items = [(p, False) for p in (self.music.get("pieces") or [])]
+        items += [(p, True) for p in (self.drafts.get("pieces") or [])]
+        sections = []
+        for sec in ["Compositions", "Performances"]:
+            arts = [self.piece_html(p, d) for p, d in items if p.get("section", "Compositions") == sec]
+            if arts:
+                sections.append(f"<section><h2>{sec}</h2>{''.join(arts)}</section>")
+        content = "".join(sections) if sections else '<p class="lead">Recordings and scores will appear here soon.</p>'
+        body = f"<h1>Music</h1>\n{content}"
+        self.write("music", body, "Music", 1, "music")
+
+    def puzzles_pages(self):
+        topics = []
+        for p in self.puzzles:
+            if p["topic"] not in topics:
+                topics.append(p["topic"])
+        sections = []
+        for topic in topics:
+            arts = []
+            for p in self.puzzles:
+                if p["topic"] != topic:
+                    continue
+                sol = p["slug"] + "/solution/" + ("index.html" if self.preview else "")
+                arts.append(f'<article class="puzzle" id="{esc(p["slug"])}"><h3>{esc(p["title"])}</h3>'
+                            f'{p["statement"]}<p class="sol-link"><a href="{sol}">Solution</a></p></article>')
+            sections.append(f"<section><h2>{esc(topic)}</h2>{''.join(arts)}</section>")
+        body = f"""
+<h1>Puzzles</h1>
+{''.join(sections)}
+"""
+        self.write("puzzles", body, "Puzzles", 1, "puzzles", math=True)
+        for p in self.puzzles:
+            back = self.link(3, "puzzles") + f"#{esc(p['slug'])}"
+            body = f"""
+<p class="crumb"><a href="{back}">&larr; All puzzles</a></p>
+<h1>{esc(p['title'])}</h1>
+<section class="statement"><h2>Puzzle</h2>{p['statement']}</section>
+<section class="solution"><h2>Solution</h2>{p['solution']}</section>
+"""
+            self.write(os.path.join("puzzles", p["slug"], "solution"), body,
+                       p["title"] + " (solution)", 3, "puzzles", math=True)
+
+    def assets(self):
+        src = os.path.join(SRC, "assets")
+        dst = os.path.join(self.out, "assets")
+        os.makedirs(dst, exist_ok=True)
+        for name in os.listdir(src):
+            sp = os.path.join(src, name)
+            if os.path.isdir(sp):
+                shutil.copytree(sp, os.path.join(dst, name), dirs_exist_ok=True)
+            elif name != "site.js":
+                shutil.copy2(sp, dst)
+        # The email address is stored reversed, in two pieces, so that it
+        # never appears as text in the HTML or in this script.
+        user = self.site["email_user"][::-1]
+        domain = self.site["email_domain"][::-1]
+        with open(os.path.join(src, "site.js"), encoding="utf-8") as f:
+            js = f.read().replace("__U__", user).replace("__D__", domain)
+        with open(os.path.join(dst, "site.js"), "w", encoding="utf-8") as f:
+            f.write(js)
+
+    def build(self):
+        self.assets()
+        self.home()
+        self.research_page()
+        self.talks_page()
+        self.music_page()
+        self.puzzles_pages()
+        if not self.preview:
+            with open(os.path.join(self.out, "CNAME"), "w") as f:
+                f.write(self.site["domain"] + "\n")
+            with open(os.path.join(self.out, "robots.txt"), "w") as f:
+                f.write("User-agent: *\n" + ("Allow: /\n" if self.site.get("launched") else "Disallow: /\n"))
+
+
+def main():
+    if len(sys.argv) >= 3 and sys.argv[1] == "--preview":
+        out = os.path.abspath(sys.argv[2])
+        if os.path.exists(out):
+            shutil.rmtree(out)
+        Site(out, preview=True).build()
+        # copy downloadable files for the preview
+        files = os.path.join(ROOT, "files")
+        if os.path.isdir(files):
+            shutil.copytree(files, os.path.join(out, "files"))
+        print("preview written to", out)
+    else:
+        Site(ROOT, preview=False).build()
+        print("site written to", ROOT)
+
+
+if __name__ == "__main__":
+    main()

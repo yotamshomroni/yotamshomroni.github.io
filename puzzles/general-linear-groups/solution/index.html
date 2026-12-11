@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>General linear groups of different sizes (solution) | Yotam Shomroni</title>
+<meta name="description" content="Yotam Shomroni: mathematics, music and puzzles.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<script defer src="../../../assets/katex/katex.min.js"></script>
+<script defer src="../../../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../../../assets/site.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../../">Yotam Shomroni</a>
+  <nav><a href="../../../">Home</a><a href="../../../research/">Research</a><a href="../../../talks/">Talks</a><a href="../../../music/">Music</a><a href="../../../puzzles/" aria-current="page">Puzzles</a></nav>
+</header>
+<main>
+
+<p class="crumb"><a href="../../../puzzles/#general-linear-groups">&larr; All puzzles</a></p>
+<h1>General linear groups of different sizes</h1>
+<section class="statement"><h2>Puzzle</h2><p>Let $\mathbb{F}$ be any field and $n,m\ge 1$. Prove that if $\mathrm{GL}_n(\mathbb{F})\cong\mathrm{GL}_m(\mathbb{F})$ as groups, then $n=m$.</p>
+</section>
+<section class="solution"><h2>Solution</h2><p>A group isomorphism maps the set of solutions of $x^k=1$ onto the same set in the other group, and maps conjugacy classes onto conjugacy classes. So the number of conjugacy classes inside $\{x:x^k=1\}$ is an invariant of the group. We find a $k$ for which this number determines $n$.</p>
+<p><strong>Characteristic $\neq 2$, $k=2$.</strong> If $x^2=1$, the minimal polynomial of $x$ divides $(t-1)(t+1)$, which has distinct roots. So $x$ is diagonalizable with eigenvalues $\pm1$, and its conjugacy class depends only on the multiplicity of $-1$, which is in $\{0,\dots,n\}$. This gives exactly $n+1$ classes.</p>
+<p><strong>Characteristic $2$, $k=4$.</strong> Here $x^4=1$ if and only if $(x-1)^4=0$, so $x=1+N$ with $N$ nilpotent and $N^4=0$. The conjugacy class of $x$ is determined by the Jordan form of $N$, that is, by a partition of $n$ into parts of size at most $4$. Let $P(n)$ be the number of these partitions. Adding a part of size $1$ is an injection from the partitions of $n$ into those of $n+1$. Its image does not contain a partition of $n+1$ into parts $2$ and $3$, and such a partition exists for $n+1\ge2$. So $P(n+1)>P(n)$ for $n\ge1$, and $P(n)=P(m)$ implies $n=m$.</p>
+<p>(The equation $x^2=1$ is not enough in characteristic $2$: it gives $\lfloor n/2\rfloor+1$ classes, which is the same for $n=2j$ and $n=2j+1$.) $\blacksquare$</p>
+</section>
+
+</main>
+<footer>
+  <p>&copy; 2026 Yotam Shomroni</p>
+</footer>
+</body>
+</html>

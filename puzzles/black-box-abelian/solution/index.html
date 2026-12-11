@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing commutativity of a black-box group (solution) | Yotam Shomroni</title>
+<meta name="description" content="Yotam Shomroni: mathematics, music and puzzles.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<script defer src="../../../assets/katex/katex.min.js"></script>
+<script defer src="../../../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../../../assets/site.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../../">Yotam Shomroni</a>
+  <nav><a href="../../../">Home</a><a href="../../../research/">Research</a><a href="../../../talks/">Talks</a><a href="../../../music/">Music</a><a href="../../../puzzles/" aria-current="page">Puzzles</a></nav>
+</header>
+<main>
+
+<p class="crumb"><a href="../../../puzzles/#black-box-abelian">&larr; All puzzles</a></p>
+<h1>Testing commutativity of a black-box group</h1>
+<section class="statement"><h2>Puzzle</h2><p>A finite group $G$ is given as a black box: you can multiply two elements, invert an element, and test whether two elements are equal. You are given generators $g_1,\dots,g_n$ of $G$.</p>
+<p>Find a randomized test that uses $O(n)$ operations, always says "abelian" if $G$ is abelian, and says "not abelian" with probability at least $1/4$ if $G$ is not abelian.</p>
+<p>(To check all the commutators $[g_i,g_j]$ takes about $n^2$ operations.)</p>
+</section>
+<section class="solution"><h2>Solution</h2><p>Choose independent uniform bits $b_1,\dots,b_n\in\{0,1\}$ and let $x=g_1^{b_1}g_2^{b_2}\cdots g_n^{b_n}$. Choose $y$ in the same way, independently of $x$. Say "not abelian" if and only if $xyx^{-1}y^{-1}\neq 1$. This uses at most $2n+3$ operations. If $G$ is abelian, the test always says "abelian".</p>
+<p><strong>Lemma.</strong> For every proper subgroup $K<G$,
+$$\Pr(x\in K)\le\tfrac12 .$$</p>
+<p><em>Proof.</em> Let $i$ be the largest index with $g_i\notin K$. It exists because the $g_j$ generate $G$. Write $x=a\,g_i^{b_i}\,c$ with $a=g_1^{b_1}\cdots g_{i-1}^{b_{i-1}}$ and $c=g_{i+1}^{b_{i+1}}\cdots g_n^{b_n}$. Then $c\in K$, so $x\in K$ if and only if $a\,g_i^{b_i}\in K$. If both $a\in K$ and $a\,g_i\in K$, then $g_i=a^{-1}(a g_i)\in K$, which is false. Thus, for each value of the bits other than $b_i$, at most one of the two values of $b_i$ gives $x\in K$. $\square$</p>
+<p>Now let $G$ be non-abelian. Then the center $Z(G)$ is a proper subgroup, so $\Pr(x\notin Z(G))\ge\frac12$. If $x\notin Z(G)$, then the centralizer $C_G(x)$ is a proper subgroup, and $y$ is independent of $x$, so $\Pr\big(y\notin C_G(x)\,\big|\,x\big)\ge\frac12$. Thus
+$$\Pr\big(xyx^{-1}y^{-1}\neq 1\big)\;\ge\;\tfrac12\cdot\tfrac12\;=\;\tfrac14 .$$
+With $t$ independent repetitions, the probability of a wrong answer is at most $(3/4)^t$. $\blacksquare$</p>
+</section>
+
+</main>
+<footer>
+  <p>&copy; 2026 Yotam Shomroni</p>
+</footer>
+</body>
+</html>

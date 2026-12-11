@@ -1,0 +1,8 @@
+# Pieces, newest first. Fields:
+#   title, year, forces (e.g. "piano solo", "voice and piano"), text (optional: poet)
+#   youtube: video id (the part after watch?v=)
+#   audio: file name in files/music/ (MP3)
+#   score: file name in files/music/ (PDF)
+#   manuscript: list of image file names in files/music/manuscripts/
+#   note: one or two sentences (optional)
+pieces: []
