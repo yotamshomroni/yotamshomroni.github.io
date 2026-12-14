@@ -51,6 +51,7 @@ papers:
       - {label: "Journal of the London Mathematical Society", year: 2026, url: "https://doi.org/10.1112/jlms.70774"}
 
   - id: ring-stable-characters
+    ai: none
     title: "The ring of stable characters over GL<sub>•</sub>(q)"
     coauthors: [Danielle Ernst-West, Doron Puder]
     versions:
@@ -74,10 +75,10 @@ in_preparation:
     ai: theorem
     title: Polymatroids on Free Groups
     coauthors: []
+    note: Proves stronger theorems than Probabilistic Hanna Neumann Conjectures, by different methods.
   - id: glazer-west
-    draft: true
     ai: minor
-    title: Paper with Danielle Ernst-West and Itay Glazer (title to come)
+    title: Powers of Random Matrices over Finite Fields (working title)
     coauthors: [Danielle Ernst-West, Itay Glazer]
 
 # Talks, newest first. Fields: date (YYYY-MM-DD or YYYY-MM), title, event, place,
