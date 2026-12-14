@@ -269,51 +269,46 @@ class Site:
 """
         self.write("talks", body, "Talks", 1, "talks")
 
+    def rec_link(self, x):
+        text = esc(x["text"])
+        if x.get("yt"):
+            t = f'&amp;t={int(x["t"])}s' if x.get("t") else ""
+            return f'<a href="https://www.youtube.com/watch?v={esc(x["yt"])}{t}">{text}</a>'
+        if x.get("audio"):
+            src = f'../files/music/audio/{esc(x["audio"])}'
+            return (f'<a class="aud" href="{src}">{text}</a> '
+                    f'<span class="dl">(<a href="{src}" download>MP3</a>)</span>')
+        if x.get("score"):
+            return f'<a href="../files/music/scores/{esc(x["score"])}">{text}</a> <span class="dl">(PDF)</span>'
+        return f'<a href="{esc(x["url"])}">{text}</a>'
+
     def piece_html(self, p, draft):
-        parts = []
-        meta = " · ".join(esc(x) for x in [p.get("role"), p.get("forces"), p.get("year")] if x)
-        vids = p.get("youtube") or []
-        if isinstance(vids, str):
-            vids = [vids]
-        for k, vid in enumerate(vids):
-            start = f"?start={int(p['start'])}" if p.get("start") and k == 0 else ""
-            parts.append(
-                f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{esc(vid)}{start}" '
-                f'title="{esc(p["title"])}" loading="lazy" allowfullscreen '
-                f'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe></div>'
-                f'<p class="links"><a href="https://www.youtube.com/watch?v={esc(vid)}">Watch on YouTube</a></p>')
-        for a in p.get("audio") or []:
-            src = f'../files/music/audio/{esc(a["file"])}'
-            parts.append(f'<div class="track"><p class="track-label">{esc(a["label"])} · '
-                         f'<a href="{src}" download>Download MP3</a></p>'
-                         f'<audio controls preload="none" src="{src}"></audio></div>')
-        scores = p.get("scores") or []
-        if scores:
-            links = " · ".join(f'<a href="../files/music/scores/{esc(x["file"])}">{esc(x["label"])} (PDF)</a>'
-                               for x in scores)
-            parts.append(f'<p class="links">{links}</p>')
-        if p.get("manuscript"):
-            thumbs = "".join(
-                f'<a href="../files/music/images/{esc(m)}"><img src="../files/music/images/{esc(m)}" '
-                f'alt="Manuscript page {i + 1}" loading="lazy"></a>'
-                for i, m in enumerate(p["manuscript"]))
-            parts.append(f'<details><summary>Handwritten manuscript ({len(p["manuscript"])} pages)</summary>'
-                         f'<div class="manuscript">{thumbs}</div></details>')
-        note = f'<p>{esc(p["note"])}</p>' if p.get("note") else ""
+        title = esc(p["title"])
+        if p.get("title_url"):
+            title = f'<a href="{esc(p["title_url"])}">{title}</a>'
+        if p.get("title_he"):
+            title += f' <bdi lang="he" dir="rtl">{esc(p["title_he"])}</bdi>'
+        meta = " · ".join(esc(x) for x in [p.get("composer"), p.get("year"), p.get("forces")] if x)
+        meta_html = f' <span class="pmeta">· {meta}</span>' if meta else ""
+        about = f'<p class="about">{p["about"]}</p>' if p.get("about") else ""
+        rows = []
+        for line in p.get("lines") or []:
+            lbl = f'<span class="lbl">{esc(line["label"])}:</span> ' if line.get("label") else ""
+            rows.append("<li>" + lbl + " · ".join(self.rec_link(x) for x in line["links"]) + "</li>")
+        recs = f'<ul class="rec">{"".join(rows)}</ul>' if rows else ""
         badge = ' <span class="draft">Draft, preview only</span>' if draft else ""
         flag = f'<p class="flag">{esc(p["flag"])}</p>' if draft and p.get("flag") else ""
-        meta_html = f'<p class="meta">{meta}</p>' if meta else ""
-        return (f'<article class="piece"><h3>{esc(p["title"])}{badge}</h3>'
-                f'{meta_html}{flag}{note}{"".join(parts)}</article>')
+        return f'<article class="piece"><h3>{title}{meta_html}{badge}</h3>{flag}{about}{recs}</article>'
 
     def music_page(self):
         items = [(p, False) for p in (self.music.get("pieces") or [])]
         items += [(p, True) for p in (self.drafts.get("pieces") or [])]
+        heads = {"Compositions": "Compositions", "Performances": "Performances (as pianist)"}
         sections = []
         for sec in ["Compositions", "Performances"]:
             arts = [self.piece_html(p, d) for p, d in items if p.get("section", "Compositions") == sec]
             if arts:
-                sections.append(f"<section><h2>{sec}</h2>{''.join(arts)}</section>")
+                sections.append(f'<section class="music"><h2>{heads[sec]}</h2>{"".join(arts)}</section>')
         content = "".join(sections) if sections else '<p class="lead">Recordings and scores will appear here soon.</p>'
         body = f"<h1>Music</h1>\n{content}"
         self.write("music", body, "Music", 1, "music")

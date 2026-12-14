@@ -1,146 +1,195 @@
-# Pieces shown on the Music page. Fields:
-#   title, section (Compositions or Performances), role, forces, year,
-#   youtube: list of video ids; start: seconds (optional)
-#   scores: list of {label, file}  (files in files/music/scores/)
-#   audio: list of {label, file}   (files in files/music/audio/)
-#   manuscript: list of image files (files in files/music/images/)
-#   note: optional text shown under the title
+# Pieces shown on the Music page, in the order they appear.
+# Order: performed pieces before score-only pieces; inside each group,
+# pieces for more players come first.
+# Fields:
+#   title, title_he (optional), section (Compositions or Performances)
+#   composer (Performances only), year, forces
+#   about: HTML shown under the title
+#   lines: list of {label (optional), links: [...]}; a link is one of
+#     {text, yt: video id, t: start second (optional)}
+#     {text, audio: file in files/music/audio/}
+#     {text, score: file in files/music/scores/}
+#     {text, url}
 #   flag: a private reminder; it is NOT shown on the site
 pieces:
-  # ---------------- Compositions ----------------
-  - title: Red Sunrise
+  # ---------------- Compositions: performed ----------------
+  - title: The Nightingale
     section: Compositions
-    year: 2017–18
-    forces: Ensemble
-    scores:
-      - {label: Full score, file: red-sunrise.pdf}
-    flag: No recording found in the archive.
-
-  - title: Sextet
-    section: Compositions
-    role: Composer and conductor
-    year: 2016
-    youtube: [f80LngdhjCw]
-    scores:
-      - {label: "Allegro, score", file: sextet-allegro.pdf}
-    flag: Is the video the same piece as the Allegro score?
-
-  - title: Duo for Cello and Piano
-    section: Compositions
-    year: 2016
-    scores:
-      - {label: Score, file: duo-for-cello-and-piano.pdf}
-    audio:
-      - {label: Audio, file: duo-for-cello-and-piano.mp3}
-    flag: "Audio from the Sibelius folder: is it a real recording or computer playback?"
-
-  - title: Music for Horn and Piano
-    section: Compositions
-    year: 2015
-    scores:
-      - {label: "Horn and piano, score", file: music-for-horn-and-piano.pdf}
-      - {label: "Clarinet and piano version, score", file: music-for-clarinet-and-piano.pdf}
-    audio:
-      - {label: "Clarinet and piano version", file: music-for-clarinet-and-piano.mp3}
-    flag: "Audio from the Sibelius folder: is it a real recording or computer playback?"
+    year: 2012–13
+    forces: numbers for an operetta
+    about: >-
+      The operetta was written jointly by the students of the music program of
+      Metro-West High School, Ra'anana, with a libretto after Hans Christian
+      Andersen in Nathan Alterman's Hebrew translation. I wrote the overture
+      and two arias of the Mechanical Nightingale. First performance: March 2013,
+      conducted by Michael Shenhav.
+    lines:
+      - label: Overture
+        links:
+          - {text: "video of the first performance", yt: AN1SPf20Dnc, t: 53}
+          - {text: "piano version, played by me (video)", yt: bo4XKSvBTlE}
+          - {text: "score of the piano version", score: nightingale-prelude.pdf}
+      - label: Aria of the Mechanical Nightingale
+        links:
+          - {text: "audio, computer-performed by Sibelius 6", audio: nightingale-mechanical-nightingale-aria.mp3}
+          - {text: "score", score: nightingale-mechanical-nightingale-aria.pdf}
+      - label: The Breakdown
+        links:
+          - {text: "video of the first performance", yt: 2bLManv5GKY, t: 700}
+          - {text: "live audio", audio: nightingale-breakdown.mp3}
+          - {text: "score of The Breakdown and the Repair", score: nightingale-breakdown-and-repair.pdf}
+    flag: Is the Aria of the Mechanical Nightingale also in the YouTube videos? If yes, at what time?
 
   - title: Coconut Flavor
     section: Compositions
-    year: 2014
-    scores:
-      - {label: Score, file: coconut-flavor.pdf}
-    audio:
-      - {label: "Recording (Metro composition concert, 2014)", file: coconut-flavor.mp3}
+    year: 2013–14
+    forces: flute, clarinet, violin, cello, piano and percussion
+    about: >-
+      First performance: 28 May 2014, Metro-West High School, Ra'anana, by
+      Amit Hofri (flute), Ilana Goldman (clarinet), Amitai Bloch (violin),
+      Anya Sharf (cello), Ben Shani (piano) and Ronnie Abelha (percussion),
+      conducted by me. Guidance: Jonathan Keren.
+    lines:
+      - label: Live
+        links:
+          - {text: "video", yt: f80LngdhjCw}
+          - {text: "audio", audio: coconut-flavor.mp3}
+      - label: Studio recording
+        links:
+          - {text: "audio", audio: coconut-flavor-studio.mp3}
+      - links:
+          - {text: "Score", score: coconut-flavor.pdf}
+
+  - title: Ice
+    section: Compositions
+    year: 2011–14
+    forces: string quartet
+    about: >-
+      Two movements: Allegro maestoso; Scherzo (Presto) with a Trio (Andante,
+      molto tranquillo). First performance: 28 May 2014, Metro-West High School,
+      Ra'anana, by Amitai Bloch and Emillia Tsikman (violins), Jonathan Keren
+      (viola) and Anya Sharf (cello), conducted by me. Guidance: Jonathan Keren.
+    lines:
+      - label: Live
+        links:
+          - {text: "video", yt: bmSnabvzTM0}
+          - {text: "audio", audio: ice-quartet.mp3}
+      - label: Scores
+        links:
+          - {text: "Allegro maestoso", score: ice-quartet-1st-movement.pdf}
+          - {text: "Scherzo", score: ice-quartet-scherzo.pdf}
+          - {text: "Trio", score: ice-quartet-trio.pdf}
+    flag: The archive also has "01 Ice.m4a", recorded on 27 April 2014 (the same day as the Coconut Flavor studio recording). Is it a studio recording of Ice?
+
+  - title: Nocturne for a Raindrop
+    section: Compositions
+    year: 2015
+    forces: cello and piano
+    about: >-
+      First performance: 21 August 2024, Studio Annette, Tel Aviv, by
+      Stav Gilitchensky (cello) and Eden Azoulay (piano).
+      Earlier title: Duo per Cello e Piano.
+    lines:
+      - links:
+          - {text: "Video", yt: tug_o-w0BYg}
+          - {text: "score", score: nocturne-for-a-raindrop.pdf}
+
+  - title: Morrow
+    title_he: למחרת
+    section: Compositions
+    forces: song for voice and piano
+    about: >-
+      Words: <a href="https://he.wikipedia.org/wiki/%D7%9C%D7%9E%D7%97%D7%A8%D7%AA">Lamochorat</a>
+      by Leah Goldberg. Performed on 30 June 2023 in Tel Aviv by Yaffa Krindel
+      (alto) and me (piano).
+    lines:
+      - links:
+          - {text: "Video", yt: XmI_Zh2e0AM}
+    flag: You asked to be reminded about possibly removing this video.
+
+  # ---------------- Compositions: scores only ----------------
+  - title: Red Sunrise
+    section: Compositions
+    year: 2017–18
+    forces: ensemble of winds, brass, percussion, two pianos and strings
+    lines:
+      - links:
+          - {text: "Score", score: red-sunrise.pdf}
+
+  - title: Music for Horn and Piano
+    section: Compositions
+    year: 2014–15
+    forces: horn and piano; also a version for clarinet and piano
+    lines:
+      - label: Scores
+        links:
+          - {text: "horn and piano", score: music-for-horn-and-piano.pdf}
+          - {text: "clarinet and piano", score: music-for-clarinet-and-piano.pdf}
+      - links:
+          - {text: "Audio of the clarinet version, computer-performed by Sibelius 6", audio: music-for-clarinet-and-piano.mp3}
 
   - title: Canon with Self-Awareness and Editorial Notes
     section: Compositions
-    year: 2014
-    scores:
-      - {label: Score, file: canon-with-self-awareness.pdf}
+    year: 2013
+    forces: piano
+    lines:
+      - links:
+          - {text: "Score", score: canon-with-self-awareness.pdf}
 
-  - title: "Ice, string quartet"
-    section: Compositions
-    year: 2011–14
-    youtube: [bmSnabvzTM0]
-    role: Composer and conductor
-    scores:
-      - {label: "First movement, score", file: ice-quartet-1st-movement.pdf}
-      - {label: "Scherzo, score", file: ice-quartet-scherzo.pdf}
-      - {label: "Trio, score", file: ice-quartet-trio.pdf}
-    audio:
-      - {label: "Recording (Metro composition concert, 2014)", file: ice-quartet.mp3}
-    flag: Is the YouTube quartet this one?
-
-  - title: Four Etudes for My Little Brother
+  - title: Four Etudes
     section: Compositions
     year: 2013
-    forces: Piano
-    scores:
-      - {label: "Etude no. 1", file: etude-for-my-little-brother-1.pdf}
-      - {label: "Etude no. 2", file: etude-for-my-little-brother-2.pdf}
-      - {label: "Etude no. 3", file: etude-for-my-little-brother-3.pdf}
-      - {label: "Etude no. 4", file: etude-for-my-little-brother-4.pdf}
+    forces: piano
+    lines:
+      - label: Scores
+        links:
+          - {text: "No. 1", score: four-etudes-1.pdf}
+          - {text: "No. 2", score: four-etudes-2.pdf}
+          - {text: "No. 3", score: four-etudes-3.pdf}
+          - {text: "No. 4", score: four-etudes-4.pdf}
 
-  - title: The Nightingale (operetta)
-    section: Compositions
-    year: 2012–13
-    scores:
-      - {label: "Prelude, score", file: nightingale-prelude.pdf}
-      - {label: "Aria of the Mechanical Nightingale, score", file: nightingale-mechanical-nightingale-aria.pdf}
-      - {label: "The Breakdown and the Repair, score", file: nightingale-breakdown-and-repair.pdf}
-    audio:
-      - {label: "Prelude (concert version)", file: nightingale-prelude.mp3}
-      - {label: "Aria of the Mechanical Nightingale", file: nightingale-mechanical-nightingale-aria.mp3}
-      - {label: "The Breakdown", file: nightingale-breakdown.mp3}
-    flag: "Audio from the Sibelius folder: real recordings or computer playback?"
-
-  - title: Piece for Violin and Piano
-    section: Compositions
-    year: 2011
-    scores:
-      - {label: "Handwritten manuscript (scan)", file: piece-for-violin-and-piano-2011.pdf}
-
-  - title: Hamsin shel Nisan (song)
-    section: Compositions
-    manuscript: [hamsin-shel-nisan-voice.jpg, hamsin-shel-nisan-guitar.jpg]
-    flag: Photos of the voice and guitar parts, from the folder "things I wrote".
-
-  - title: Song for soprano (Adagio, tempo rubato)
-    section: Compositions
-    year: 2017
-    scores:
-      - {label: Score, file: song-for-soprano.pdf}
-    flag: What is this song's title? Is it your setting of "Shivrei Se'ara"?
-
-  - title: Nocturne
-    section: Compositions
-    role: Composer
-    youtube: [tug_o-w0BYg]
-
-  - title: Song
-    section: Compositions
-    role: Composer, piano
-    youtube: [XmI_Zh2e0AM]
-    flag: You asked to decide whether to delete this one before the site is public.
-
-  # ---------------- Performances ----------------
-  - title: Grieg, with Inna
+  # ---------------- Performances (as pianist) ----------------
+  - title: "Two Songs for Alto, Viola and Piano, Op. 91"
+    composer: Johannes Brahms
     section: Performances
-    role: Piano
-    youtube: [cHk4Pi_CpJg]
-    start: 46
+    about: >-
+      Yaffa Krindel (alto), Yoni Gertner (viola) and me (piano).
+      Tel Aviv, 10 April 2022.
+    lines:
+      - label: Videos
+        links:
+          - {text: "No. 1, Gestillte Sehnsucht", yt: g083gL0dLGA}
+          - {text: "No. 2, Geistliches Wiegenlied", yt: 5EGMGgZcjwE}
 
-  - title: Medtner
+  - title: "Four Poems for Voice, Viola and Piano, Op. 5 (two of the songs)"
+    composer: Charles Martin Loeffler
     section: Performances
-    role: Piano
-    youtube: [8LMSAWfdkzM]
+    about: >-
+      Yaffa Krindel (alto), Yoni Gertner (viola) and me (piano).
+      Tel Aviv, 27 May 2022.
+    lines:
+      - label: Videos
+        links:
+          - {text: "No. 2, Dansons la gigue!", yt: SPtyUhLMX84}
+          - {text: "No. 4, Sérénade", yt: Qbgjtx9OM7g}
 
-  - title: Brahms, two songs (with Yoni and Yafa)
+  - title: "Piano Concerto in A minor, Op. 16, first movement"
+    title_url: "https://en.wikipedia.org/wiki/Piano_Concerto_(Grieg)"
+    composer: Edvard Grieg
     section: Performances
-    role: Piano
-    youtube: [g083gL0dLGA, 5EGMGgZcjwE]
+    about: >-
+      Played by me and <a href="https://www.raananamusic.com/ina-rubin.html">Ina Rubin</a>.
+      Ra'anana Music Center, 31 July 2016.
+    lines:
+      - links:
+          - {text: "Video", yt: cHk4Pi_CpJg, t: 46}
 
-  - title: Loeffler, two songs (with Yoni and Yafa)
+  - title: "Fairy Tale (Skazka) in B-flat minor, Op. 20, No. 1"
+    composer: Nikolai Medtner
     section: Performances
-    role: Piano
-    youtube: [SPtyUhLMX84, Qbgjtx9OM7g]
+    about: >-
+      Completed in 1909 and published in 1910. Played by me at the Ra'anana
+      Music Center, February 2014.
+    lines:
+      - links:
+          - {text: "Video", yt: 8LMSAWfdkzM}

@@ -10,6 +10,23 @@ document.addEventListener("DOMContentLoaded", function () {
       btn.replaceWith(a);
     });
   });
+  // Music page: an audio link opens a small player under its line
+  document.querySelectorAll("a.aud").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var li = a.closest("li");
+      var old = li.querySelector("audio");
+      if (old) {
+        var same = old.getAttribute("src") === a.getAttribute("href");
+        old.pause(); old.remove();
+        if (same) return;
+      }
+      var au = document.createElement("audio");
+      au.controls = true; au.autoplay = true; au.preload = "auto";
+      au.setAttribute("src", a.getAttribute("href"));
+      li.appendChild(au);
+    });
+  });
   // Math on puzzle pages
   if (window.renderMathInElement) {
     window.renderMathInElement(document.body, {
