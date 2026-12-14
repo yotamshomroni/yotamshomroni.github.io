@@ -173,3 +173,7 @@ h2 {
   .draft { color: #f3cf7a; background: #3a2e12; border-color: #5c4a1c; }
   .flag { color: #f3cf7a; }
 }
+.ai { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin: 0.15rem 0 0; }
+.track { margin: 0.5rem 0; }
+.track-label { margin: 0; font-family: var(--sans); font-size: 0.9rem; }
+.track audio { margin: 0.25rem 0 0; }

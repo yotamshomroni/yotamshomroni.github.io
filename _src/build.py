@@ -19,6 +19,15 @@ SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
 DATA = os.path.join(SRC, "data")
 
+AI_LABELS = {
+    "none": "AI use: none.",
+    "referee": "AI use: language editing after the referee reports.",
+    "editing": "AI use: language editing only; no mathematical contribution.",
+    "minor": "AI use: language editing and minor mathematical improvements or fixes.",
+    "theorem": "AI use: language editing, and one full theorem.",
+    "generated": "AI use: the paper is entirely AI-generated.",
+}
+
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
 
@@ -156,6 +165,16 @@ class Site:
             return "with " + esc(co[0])
         return "with " + ", ".join(esc(c) for c in co[:-1]) + " and " + esc(co[-1])
 
+    def ai_html(self, p):
+        a = p.get("ai")
+        return f'<p class="ai">{esc(AI_LABELS[a])}</p>' if a in AI_LABELS else ""
+
+    def visible(self, items):
+        return [p for p in items if self.preview or not p.get("draft")]
+
+    def badge(self, p):
+        return ' <span class="draft">Draft, preview only</span>' if p.get("draft") else ""
+
     def paper_html(self, p):
         title = p["title"]  # may contain <sub>
         versions = p.get("versions", [])
@@ -169,8 +188,8 @@ class Site:
             items = "".join(self.talk_line(t, with_title=False) for t in talks)
             talks_html = f'<details class="talks"><summary>Talks on this paper ({len(talks)})</summary><ul>{items}</ul></details>'
         note = f'<p class="note">{esc(p["note"])}</p>' if p.get("note") else ""
-        return (f'<article class="paper"><h3>{h}</h3>'
-                f'{"<p class=\"meta\">" + authors + "</p>" if authors else ""}{note}'
+        return (f'<article class="paper"><h3>{h}{self.badge(p)}</h3>'
+                f'{"<p class=\"meta\">" + authors + "</p>" if authors else ""}{note}{self.ai_html(p)}'
                 f'{"<p class=\"links\">" + vers + "</p>" if vers else ""}'
                 f'{talks_html}</article>')
 
@@ -206,12 +225,12 @@ class Site:
         self.write("", body, s["name"], 0, "", description=f"{s['name']}, mathematician at the Weizmann Institute of Science.")
 
     def research_page(self):
-        papers = "".join(self.paper_html(p) for p in self.research.get("papers", []))
+        papers = "".join(self.paper_html(p) for p in self.visible(self.research.get("papers", [])))
         prep = ""
-        for p in self.research.get("in_preparation", []):
+        for p in self.visible(self.research.get("in_preparation", [])):
             talks = self.talks_for(p["id"])
             items = "".join(self.talk_line(t, with_title=False) for t in talks)
-            prep += (f'<article class="paper"><h3>{p["title"]}</h3><p class="meta">{self.authors(p)}</p>'
+            prep += (f'<article class="paper"><h3>{p["title"]}{self.badge(p)}</h3><p class="meta">{self.authors(p)}</p>{self.ai_html(p)}'
                      f'{"<details class=\"talks\"><summary>Talks (" + str(len(talks)) + ")</summary><ul>" + items + "</ul></details>" if talks else ""}'
                      f'</article>')
         body = f"""
@@ -239,35 +258,39 @@ class Site:
     def piece_html(self, p, draft):
         parts = []
         meta = " · ".join(esc(x) for x in [p.get("role"), p.get("forces"), p.get("year")] if x)
-        if p.get("youtube"):
-            vid = esc(p["youtube"])
-            start = f"?start={int(p['start'])}" if p.get("start") else ""
+        vids = p.get("youtube") or []
+        if isinstance(vids, str):
+            vids = [vids]
+        for k, vid in enumerate(vids):
+            start = f"?start={int(p['start'])}" if p.get("start") and k == 0 else ""
             parts.append(
-                f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{vid}{start}" '
+                f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{esc(vid)}{start}" '
                 f'title="{esc(p["title"])}" loading="lazy" allowfullscreen '
-                f'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe></div>')
-        links = []
-        if p.get("audio"):
-            parts.append(f'<audio controls preload="none" src="../files/music/{esc(p["audio"])}"></audio>')
-            links.append(f'<a href="../files/music/{esc(p["audio"])}" download>Download audio (MP3)</a>')
-        if p.get("score"):
-            links.append(f'<a href="../files/music/{esc(p["score"])}">Score (PDF)</a>')
-        if p.get("youtube"):
-            links.append(f'<a href="https://www.youtube.com/watch?v={esc(p["youtube"])}">YouTube</a>')
-        if links:
-            parts.append('<p class="links">' + " · ".join(links) + "</p>")
+                f'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe></div>'
+                f'<p class="links"><a href="https://www.youtube.com/watch?v={esc(vid)}">Watch on YouTube</a></p>')
+        for a in p.get("audio") or []:
+            src = f'../files/music/audio/{esc(a["file"])}'
+            parts.append(f'<div class="track"><p class="track-label">{esc(a["label"])} · '
+                         f'<a href="{src}" download>Download MP3</a></p>'
+                         f'<audio controls preload="none" src="{src}"></audio></div>')
+        scores = p.get("scores") or []
+        if scores:
+            links = " · ".join(f'<a href="../files/music/scores/{esc(x["file"])}">{esc(x["label"])} (PDF)</a>'
+                               for x in scores)
+            parts.append(f'<p class="links">{links}</p>')
         if p.get("manuscript"):
             thumbs = "".join(
-                f'<a href="../files/music/manuscripts/{esc(m)}"><img src="../files/music/manuscripts/{esc(m)}" '
+                f'<a href="../files/music/images/{esc(m)}"><img src="../files/music/images/{esc(m)}" '
                 f'alt="Manuscript page {i + 1}" loading="lazy"></a>'
                 for i, m in enumerate(p["manuscript"]))
             parts.append(f'<details><summary>Handwritten manuscript ({len(p["manuscript"])} pages)</summary>'
                          f'<div class="manuscript">{thumbs}</div></details>')
         note = f'<p>{esc(p["note"])}</p>' if p.get("note") else ""
-        badge = '<span class="draft">Draft, preview only</span>' if draft else ""
+        badge = ' <span class="draft">Draft, preview only</span>' if draft else ""
         flag = f'<p class="flag">{esc(p["flag"])}</p>' if draft and p.get("flag") else ""
-        return (f'<article class="piece"><h3>{esc(p["title"])} {badge}</h3>'
-                f'{"<p class=\"meta\">" + meta + "</p>" if meta else ""}{flag}{note}{"".join(parts)}</article>')
+        meta_html = f'<p class="meta">{meta}</p>' if meta else ""
+        return (f'<article class="piece"><h3>{esc(p["title"])}{badge}</h3>'
+                f'{meta_html}{flag}{note}{"".join(parts)}</article>')
 
     def music_page(self):
         items = [(p, False) for p in (self.music.get("pieces") or [])]
@@ -355,6 +378,9 @@ def main():
         files = os.path.join(ROOT, "files")
         if os.path.isdir(files):
             shutil.copytree(files, os.path.join(out, "files"))
+        dfiles = os.path.join(SRC, "drafts", "files")
+        if os.path.isdir(dfiles):
+            shutil.copytree(dfiles, os.path.join(out, "files"), dirs_exist_ok=True)
         print("preview written to", out)
     else:
         Site(ROOT, preview=False).build()

@@ -2,27 +2,39 @@
 #   id: short name used by the talks below
 #   title, coauthors (list), note (optional line under the authors)
 #   versions: list of {label, year, url}: the arXiv version and the journal version
+#   ai: none | referee | editing | minor | theorem | generated  (see build.py AI_LABELS)
 
 papers:
   - id: expansion-powers
+    ai: minor
     title: Expansion in powers of simple groups of Lie type
     coauthors: [Alexander Lubotzky]
     versions:
       - {label: arXiv, year: 2026, url: "https://arxiv.org/abs/2611.21492"}
 
+  - id: suzuki
+    ai: generated
+    title: Expansion in powers of Suzuki groups
+    coauthors: []
+    versions:
+      - {label: Hexagon, year: 2026, url: "https://hexagonmath.org/2611.00943v1"}
+
   - id: phn
+    ai: minor
     title: Probabilistic Hanna Neumann Conjectures
     coauthors: []
     versions:
       - {label: arXiv, year: 2025, url: "https://arxiv.org/abs/2601.00053"}
 
   - id: stable-invariants-2
+    ai: none
     title: "Stable Invariants of Words from Random Matrices II: Formulas and Extensions"
     coauthors: [Doron Puder]
     versions:
       - {label: arXiv, year: 2025, url: "https://arxiv.org/abs/2509.17271"}
 
   - id: stable-invariants-1
+    ai: referee
     title: Stable Invariants of Words from Random Matrices
     coauthors: [Doron Puder]
     note: With an appendix joint with Danielle Ernst-West and Matan Seidel.
@@ -31,6 +43,7 @@ papers:
       - {label: "Forum of Mathematics, Sigma", year: 2026, url: "https://doi.org/10.1017/fms.2026.10304"}
 
   - id: wreath-2
+    ai: referee
     title: Word Measures on Wreath Products II
     coauthors: []
     versions:
@@ -45,6 +58,7 @@ papers:
       - {label: "Journal of Algebra 682, 380–412", year: 2025, url: "https://doi.org/10.1016/j.jalgebra.2025.05.031"}
 
   - id: wreath-1
+    ai: none
     title: Word Measures on Wreath Products I
     coauthors: []
     versions:
@@ -53,8 +67,18 @@ papers:
 
 in_preparation:
   - id: freely-separated
+    ai: editing
     title: Independent Words are Freely Separated
     coauthors: [Noam Ta Shma]
+  - id: pofg
+    ai: theorem
+    title: Polymatroids on Free Groups
+    coauthors: []
+  - id: glazer-west
+    draft: true
+    ai: minor
+    title: Paper with Danielle Ernst-West and Itay Glazer (title to come)
+    coauthors: [Danielle Ernst-West, Itay Glazer]
 
 # Talks, newest first. Fields: date (YYYY-MM-DD or YYYY-MM), title, event, place,
 # paper (id from above, optional), kind (research or expository),
