@@ -123,7 +123,7 @@ class Site:
 {body}
 </main>
 <footer>
-  <p>&copy; {dt.date.today().year} {name}</p>
+  <p>&copy; {dt.date.today().year}</p>
 </footer>
 </body>
 </html>
@@ -202,12 +202,12 @@ class Site:
                 f'<figure><img src="assets/img/{esc(ph["file"])}" alt="{esc(s["name"])}" loading="lazy">'
                 f'{"<figcaption>" + esc(ph["caption"]) + "</figcaption>" if ph.get("caption") else ""}</figure>'
                 for ph in s["photos"])
-            photos = f'<div class="photos">{figs}</div>'
+            photos = f'<div class="portrait">{figs}</div>'
         cv = "".join(f"<li>{c}</li>" for c in s.get("cv", []))
         links = " · ".join(f'<a href="{esc(l["url"])}">{esc(l["label"])}</a>' for l in s.get("links", []))
         body = f"""
 <section class="intro">
-  <h1>{esc(s['name'])}</h1>
+  <h1 class="visually-hidden">{esc(s['name'])}</h1>
   {photos}
   {s.get('bio', '')}
 </section>
@@ -243,15 +243,29 @@ class Site:
 """
         self.write("research", body, "Research", 1, "research")
 
+    def talk_groups(self, talks):
+        groups = []
+        index = {}
+        for t in talks:
+            key = t["title"]
+            if key not in index:
+                index[key] = len(groups)
+                groups.append((key, []))
+            groups[index[key]][1].append(t)
+        out = []
+        for title, items in groups:
+            lines = "".join(self.talk_line(t, with_title=False) for t in items)
+            out.append(f'<li class="tgroup"><p class="tg-title">{esc(title)}</p><ul class="talklist">{lines}</ul></li>')
+        return "".join(out)
+
     def talks_page(self):
         talks = self.research.get("talks", [])
-        papers = self.paper_by_id()
-        res = "".join(self.talk_line(t) for t in talks if t.get("kind") == "research")
-        exp = "".join(self.talk_line(t) for t in talks if t.get("kind") == "expository")
+        res = self.talk_groups([t for t in talks if t.get("kind") == "research"])
+        exp = self.talk_groups([t for t in talks if t.get("kind") == "expository"])
         body = f"""
 <h1>Talks</h1>
-<section><h2>Research talks</h2><ul class="talklist">{res}</ul></section>
-{'<section><h2>Expository talks</h2><ul class="talklist">' + exp + '</ul></section>' if exp else ''}
+<section><h2>Research talks</h2><ul class="tgroups">{res}</ul></section>
+{'<section><h2>Expository talks</h2><ul class="tgroups">' + exp + '</ul></section>' if exp else ''}
 """
         self.write("talks", body, "Talks", 1, "talks")
 
@@ -321,6 +335,7 @@ class Site:
             sections.append(f"<section><h2>{esc(topic)}</h2>{''.join(arts)}</section>")
         body = f"""
 <h1>Puzzles</h1>
+{self.site.get('puzzles_intro', '')}
 {''.join(sections)}
 """
         self.write("puzzles", body, "Puzzles", 1, "puzzles", math=True)

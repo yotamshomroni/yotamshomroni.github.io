@@ -1,8 +1,146 @@
-# Pieces, newest first. Fields:
-#   title, year, forces (e.g. "piano solo", "voice and piano"), text (optional: poet)
-#   youtube: video id (the part after watch?v=)
-#   audio: file name in files/music/ (MP3)
-#   score: file name in files/music/ (PDF)
-#   manuscript: list of image file names in files/music/manuscripts/
-#   note: one or two sentences (optional)
-pieces: []
+# Pieces shown on the Music page. Fields:
+#   title, section (Compositions or Performances), role, forces, year,
+#   youtube: list of video ids; start: seconds (optional)
+#   scores: list of {label, file}  (files in files/music/scores/)
+#   audio: list of {label, file}   (files in files/music/audio/)
+#   manuscript: list of image files (files in files/music/images/)
+#   note: optional text shown under the title
+#   flag: a private reminder; it is NOT shown on the site
+pieces:
+  # ---------------- Compositions ----------------
+  - title: Red Sunrise
+    section: Compositions
+    year: 2017–18
+    forces: Ensemble
+    scores:
+      - {label: Full score, file: red-sunrise.pdf}
+    flag: No recording found in the archive.
+
+  - title: Sextet
+    section: Compositions
+    role: Composer and conductor
+    year: 2016
+    youtube: [f80LngdhjCw]
+    scores:
+      - {label: "Allegro, score", file: sextet-allegro.pdf}
+    flag: Is the video the same piece as the Allegro score?
+
+  - title: Duo for Cello and Piano
+    section: Compositions
+    year: 2016
+    scores:
+      - {label: Score, file: duo-for-cello-and-piano.pdf}
+    audio:
+      - {label: Audio, file: duo-for-cello-and-piano.mp3}
+    flag: "Audio from the Sibelius folder: is it a real recording or computer playback?"
+
+  - title: Music for Horn and Piano
+    section: Compositions
+    year: 2015
+    scores:
+      - {label: "Horn and piano, score", file: music-for-horn-and-piano.pdf}
+      - {label: "Clarinet and piano version, score", file: music-for-clarinet-and-piano.pdf}
+    audio:
+      - {label: "Clarinet and piano version", file: music-for-clarinet-and-piano.mp3}
+    flag: "Audio from the Sibelius folder: is it a real recording or computer playback?"
+
+  - title: Coconut Flavor
+    section: Compositions
+    year: 2014
+    scores:
+      - {label: Score, file: coconut-flavor.pdf}
+    audio:
+      - {label: "Recording (Metro composition concert, 2014)", file: coconut-flavor.mp3}
+
+  - title: Canon with Self-Awareness and Editorial Notes
+    section: Compositions
+    year: 2014
+    scores:
+      - {label: Score, file: canon-with-self-awareness.pdf}
+
+  - title: "Ice, string quartet"
+    section: Compositions
+    year: 2011–14
+    youtube: [bmSnabvzTM0]
+    role: Composer and conductor
+    scores:
+      - {label: "First movement, score", file: ice-quartet-1st-movement.pdf}
+      - {label: "Scherzo, score", file: ice-quartet-scherzo.pdf}
+      - {label: "Trio, score", file: ice-quartet-trio.pdf}
+    audio:
+      - {label: "Recording (Metro composition concert, 2014)", file: ice-quartet.mp3}
+    flag: Is the YouTube quartet this one?
+
+  - title: Four Etudes for My Little Brother
+    section: Compositions
+    year: 2013
+    forces: Piano
+    scores:
+      - {label: "Etude no. 1", file: etude-for-my-little-brother-1.pdf}
+      - {label: "Etude no. 2", file: etude-for-my-little-brother-2.pdf}
+      - {label: "Etude no. 3", file: etude-for-my-little-brother-3.pdf}
+      - {label: "Etude no. 4", file: etude-for-my-little-brother-4.pdf}
+
+  - title: The Nightingale (operetta)
+    section: Compositions
+    year: 2012–13
+    scores:
+      - {label: "Prelude, score", file: nightingale-prelude.pdf}
+      - {label: "Aria of the Mechanical Nightingale, score", file: nightingale-mechanical-nightingale-aria.pdf}
+      - {label: "The Breakdown and the Repair, score", file: nightingale-breakdown-and-repair.pdf}
+    audio:
+      - {label: "Prelude (concert version)", file: nightingale-prelude.mp3}
+      - {label: "Aria of the Mechanical Nightingale", file: nightingale-mechanical-nightingale-aria.mp3}
+      - {label: "The Breakdown", file: nightingale-breakdown.mp3}
+    flag: "Audio from the Sibelius folder: real recordings or computer playback?"
+
+  - title: Piece for Violin and Piano
+    section: Compositions
+    year: 2011
+    scores:
+      - {label: "Handwritten manuscript (scan)", file: piece-for-violin-and-piano-2011.pdf}
+
+  - title: Hamsin shel Nisan (song)
+    section: Compositions
+    manuscript: [hamsin-shel-nisan-voice.jpg, hamsin-shel-nisan-guitar.jpg]
+    flag: Photos of the voice and guitar parts, from the folder "things I wrote".
+
+  - title: Song for soprano (Adagio, tempo rubato)
+    section: Compositions
+    year: 2017
+    scores:
+      - {label: Score, file: song-for-soprano.pdf}
+    flag: What is this song's title? Is it your setting of "Shivrei Se'ara"?
+
+  - title: Nocturne
+    section: Compositions
+    role: Composer
+    youtube: [tug_o-w0BYg]
+
+  - title: Song
+    section: Compositions
+    role: Composer, piano
+    youtube: [XmI_Zh2e0AM]
+    flag: You asked to decide whether to delete this one before the site is public.
+
+  # ---------------- Performances ----------------
+  - title: Grieg, with Inna
+    section: Performances
+    role: Piano
+    youtube: [cHk4Pi_CpJg]
+    start: 46
+
+  - title: Medtner
+    section: Performances
+    role: Piano
+    youtube: [8LMSAWfdkzM]
+
+  - title: Brahms, two songs (with Yoni and Yafa)
+    section: Performances
+    role: Piano
+    youtube: [g083gL0dLGA, 5EGMGgZcjwE]
+
+  - title: Loeffler, two songs (with Yoni and Yafa)
+    section: Performances
+    role: Piano
+    youtube: [SPtyUhLMX84, Qbgjtx9OM7g]

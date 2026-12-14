@@ -177,3 +177,18 @@ h2 {
 .track { margin: 0.5rem 0; }
 .track-label { margin: 0; font-family: var(--sans); font-size: 0.9rem; }
 .track audio { margin: 0.25rem 0 0; }
+
+/* home portrait: small, beside the text */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.intro { overflow: hidden; padding-top: 0.5rem; }
+.portrait { float: right; width: 150px; margin: 0.35rem 0 0.75rem 1.5rem; }
+.portrait figure { margin: 0; }
+.portrait img { width: 100%; height: auto; display: block; border-radius: 4px; }
+@media (max-width: 34rem) { .portrait { width: 110px; margin-left: 1rem; } }
+
+/* talks grouped by title */
+.tgroups { list-style: none; padding: 0; margin: 0; }
+.tgroup { padding: 0.6rem 0; border-top: 1px solid var(--rule); }
+.tgroup:first-child { border-top: none; }
+.tg-title { font-style: italic; margin: 0 0 0.2rem; }
+.tgroup .talklist li { border-top: none; padding: 0.15rem 0; }

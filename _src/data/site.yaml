@@ -3,7 +3,7 @@ name: Yotam Shomroni
 domain: yotamshomroni.com
 
 # false: search engines are asked not to index the site (before launch).
-launched: false
+launched: true
 
 # The address is never written in the pages. A small script builds it
 # when a visitor presses "Show email address".
@@ -11,9 +11,8 @@ email_user: contact
 email_domain: yotamshomroni.com
 
 # Photos for the home page (files in assets/img/). Leave empty for none.
-photos: []
-#  - file: yotam-talk.jpg
-#    caption: Talk at ...
+photos:
+  - file: yotam.jpg
 
 bio: |
   <p>I am a PhD student in mathematics at the Weizmann Institute of Science, advised by <a href="https://ma.huji.ac.il/~alexlub/">Alexander Lubotzky</a>. I did my M.Sc. at Tel Aviv University with <a href="https://sites.google.com/site/doronpuder/">Doron Puder</a>.</p>
@@ -28,4 +27,7 @@ cv:
 address: Faculty of Mathematics and Computer Science, Weizmann Institute of Science, Rehovot, Israel
 
 links:
-  - {label: arXiv, url: "https://arxiv.org/a/shomroni_y_1"}
+  - {label: arXiv, url: "https://arxiv.org/search/?searchtype=author&query=Shomroni%2C+Yotam"}
+
+puzzles_intro: |
+  <p>There are many good puzzle websites, for example <a href="https://www.brand.site.co.il/riddles/">Using your Head is Permitted</a>. But I found few puzzles in algebra and group theory, so I collected here some nice ones that I saw in different places.</p>
