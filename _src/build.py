@@ -19,13 +19,15 @@ SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
 DATA = os.path.join(SRC, "data")
 
+# key: (rough share of the work done by AI, description)
 AI_LABELS = {
-    "none": "AI use: none.",
-    "referee": "AI use: language editing after the referee reports.",
-    "editing": "AI use: language editing only; no mathematical contribution.",
-    "minor": "AI use: language editing and minor mathematical improvements or fixes.",
-    "theorem": "AI use: language editing, and one full theorem.",
-    "generated": "AI use: the paper is entirely AI-generated.",
+    "none": ("0%", "AI use: none."),
+    "referee": ("<1%", "AI use: language editing after the referee reports."),
+    "editing": ("~1%", "AI use: language editing only; no mathematical contribution."),
+    "minor": ("~5%", "AI use: language editing and minor mathematical improvements or fixes."),
+    "minor-proof": ("~10%", "AI use: language editing, minor mathematical improvements or fixes, and part of the proof of the convergence rate."),
+    "theorem": ("30%", "AI use: language editing, and one full theorem."),
+    "generated": ("100%", "AI use: the paper is entirely AI-generated."),
 }
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
@@ -167,7 +169,10 @@ class Site:
 
     def ai_html(self, p):
         a = p.get("ai")
-        return f'<p class="ai">{esc(AI_LABELS[a])}</p>' if a in AI_LABELS else ""
+        if a not in AI_LABELS:
+            return ""
+        pct, text = AI_LABELS[a]
+        return f'<p class="ai"><span class="ai-pct">{esc(pct)}</span> {esc(text)}</p>'
 
     def visible(self, items):
         return [p for p in items if self.preview or not p.get("draft")]
@@ -287,7 +292,7 @@ class Site:
         if p.get("title_url"):
             title = f'<a href="{esc(p["title_url"])}">{title}</a>'
         if p.get("title_he"):
-            title += f' <bdi lang="he" dir="rtl">{esc(p["title_he"])}</bdi>'
+            title += f' (<bdi lang="he" dir="rtl">{esc(p["title_he"])}</bdi>)'
         meta = " · ".join(esc(x) for x in [p.get("composer"), p.get("year"), p.get("forces")] if x)
         meta_html = f' <span class="pmeta">· {meta}</span>' if meta else ""
         about = f'<p class="about">{p["about"]}</p>' if p.get("about") else ""
@@ -303,14 +308,21 @@ class Site:
     def music_page(self):
         items = [(p, False) for p in (self.music.get("pieces") or [])]
         items += [(p, True) for p in (self.drafts.get("pieces") or [])]
-        heads = {"Compositions": "Compositions", "Performances": "Performances (as pianist)"}
+        heads = {"Compositions": "Compositions and arrangements", "Performances": "Performances (as pianist)"}
         sections = []
         for sec in ["Compositions", "Performances"]:
             arts = [self.piece_html(p, d) for p, d in items if p.get("section", "Compositions") == sec]
             if arts:
                 sections.append(f'<section class="music"><h2>{heads[sec]}</h2>{"".join(arts)}</section>')
         content = "".join(sections) if sections else '<p class="lead">Recordings and scores will appear here soon.</p>'
-        body = f"<h1>Music</h1>\n{content}"
+        yt = self.site.get("youtube")
+        intro = f'<p class="music-intro">More videos on my <a href="{esc(yt)}">YouTube channel</a>.</p>' if yt else ""
+        photo = self.site.get("music_photo")
+        fig = (f'<figure class="music-photo"><img src="../assets/img/{esc(photo["file"])}" alt="{esc(photo.get("alt", ""))}" '
+               f'width="{photo.get("w", 640)}" height="{photo.get("h", 360)}">'
+               + (f'<figcaption>{esc(photo["caption"])}</figcaption>' if photo.get("caption") else "")
+               + '</figure>') if photo else ""
+        body = f"<h1>Music</h1>\n{fig}{intro}\n{content}"
         self.write("music", body, "Music", 1, "music")
 
     def puzzles_pages(self):

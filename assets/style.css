@@ -180,6 +180,7 @@ h2 {
   .flag { color: #f3cf7a; }
 }
 .ai { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin: 0.15rem 0 0; }
+.ai-pct { display: inline-block; min-width: 2.9em; font-weight: 600; color: var(--fg); }
 
 /* home portrait: small, beside the text */
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -195,3 +196,8 @@ h2 {
 .tgroup:first-child { border-top: none; }
 .tg-title { font-style: italic; margin: 0 0 0.2rem; }
 .tgroup .talklist li { border-top: none; padding: 0.15rem 0; }
+
+.music-intro { margin: 0 0 0.4rem; }
+.music-photo { margin: 0.2rem 0 0.8rem; }
+.music-photo img { display: block; width: 100%; max-width: 420px; height: auto; border-radius: 4px; }
+.music-photo figcaption { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }

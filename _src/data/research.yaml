@@ -2,7 +2,7 @@
 #   id: short name used by the talks below
 #   title, coauthors (list), note (optional line under the authors)
 #   versions: list of {label, year, url}: the arXiv version and the journal version
-#   ai: none | referee | editing | minor | theorem | generated  (see build.py AI_LABELS)
+#   ai: none | referee | editing | minor | minor-proof | theorem | generated  (see build.py AI_LABELS)
 
 papers:
   - id: expansion-powers
@@ -77,7 +77,7 @@ in_preparation:
     coauthors: []
     note: Proves stronger theorems than Probabilistic Hanna Neumann Conjectures, by different methods.
   - id: glazer-west
-    ai: minor
+    ai: minor-proof
     title: Powers of Random Matrices over Finite Fields (working title)
     coauthors: [Danielle Ernst-West, Itay Glazer]
 
@@ -85,6 +85,20 @@ in_preparation:
 # paper (id from above, optional), kind (research or expository),
 # links: list of {label, url}. Labels: Announcement, Slides, Recording, Notes.
 talks:
+  - date: 2026-12-03
+    title: ℓ²-Betti numbers of G-spaces
+    event: Learning seminar on ℓ²-invariants (second of two lectures)
+    place: Tel Aviv University
+    kind: expository
+    links: []
+
+  - date: 2026-11-26
+    title: ℓ²-Betti numbers of G-spaces
+    event: Learning seminar on ℓ²-invariants (first of two lectures)
+    place: Tel Aviv University
+    kind: expository
+    links: []
+
   - date: 2026-11-23
     title: Sofic approximations of Kazhdan groups are unions of expanders
     event: Midrasha learning seminar
@@ -140,6 +154,14 @@ talks:
       - {label: Slides, url: "files/talks/2026-01-19-weizmann-phn-slides.pdf"}
       - {label: Recording, url: "https://www.youtube.com/watch?v=jelNC8mmuZs"}
 
+  - date: 2025-11-03
+    title: Lie groups, Lie algebras, and the Baker–Campbell–Hausdorff formula
+    event: Midrasha learning seminar
+    place: Weizmann Institute
+    kind: expository
+    links:
+      - {label: Seminar page, url: "https://www.weizmann.ac.il/math/GTM/"}
+
   - date: 2025-07-07
     title: Probabilistic Hanna Neumann Conjectures
     event: IMU Student Talks Day
@@ -172,3 +194,13 @@ talks:
     paper: wreath-1
     kind: research
     links: []
+
+  - date: 2022-09-20
+    title: Word Measures on Wreath Products
+    event: IMU Student Talks Day
+    place: Ben-Gurion University of the Negev
+    paper: wreath-1
+    kind: research
+    links:
+      - {label: Announcement, url: "https://www.imu.org.il/student-talks-day-2022"}
+      - {label: Slides, url: "files/talks/2022-09-20-imu-wreath-slides.pdf"}

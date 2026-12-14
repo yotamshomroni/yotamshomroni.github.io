@@ -40,6 +40,24 @@ pieces:
           - {text: "score of The Breakdown and the Repair", score: nightingale-breakdown-and-repair.pdf}
     flag: Is the Aria of the Mechanical Nightingale also in the YouTube videos? If yes, at what time?
 
+  - title: El Tiempo Pasa
+    title_he: גשם בעתו
+    section: Compositions
+    year: 2014
+    forces: arrangement for two singers, winds, guitars, piano and drums
+    about: >-
+      An arrangement that merges two songs in different languages, Geshem Be'ito
+      (Hebrew) and Años (Spanish), into one jazz atmosphere. Guidance: Yair Laron.
+      Performed by Yael Edut (Hebrew
+      vocals), Vivian Morad (Spanish vocals), Eden Brandt (flute), Itamar Solomon
+      (trumpet), Ido Montaniez (soprano saxophone), Omri Abulafia (alto saxophone),
+      Neta Ben Yair (tenor saxophone), Aviel Kariv (electric guitar), Amit Hofri
+      (acoustic guitar), Rotem Cohen (bass guitar), me (piano) and Yarin Nissim (drums).
+    lines:
+      - links:
+          - {text: "Video", yt: yeY7jiE1jpQ}
+    flag: Hebrew names transliterated by Claude from the YouTube description; check the spelling.
+
   - title: Coconut Flavor
     section: Compositions
     year: 2013–14
@@ -48,7 +66,7 @@ pieces:
       First performance: 28 May 2014, Metro-West High School, Ra'anana, by
       Amit Hofri (flute), Ilana Goldman (clarinet), Amitai Bloch (violin),
       Anya Sharf (cello), Ben Shani (piano) and Ronnie Abelha (percussion),
-      conducted by me. Guidance: Jonathan Keren.
+      poorly conducted by me. Guidance: Jonathan Keren.
     lines:
       - label: Live
         links:
@@ -68,7 +86,7 @@ pieces:
       Two movements: Allegro maestoso; Scherzo (Presto) with a Trio (Andante,
       molto tranquillo). First performance: 28 May 2014, Metro-West High School,
       Ra'anana, by Amitai Bloch and Emillia Tsikman (violins), Jonathan Keren
-      (viola) and Anya Sharf (cello), conducted by me. Guidance: Jonathan Keren.
+      (viola) and Anya Sharf (cello), poorly conducted by me. Guidance: Jonathan Keren.
     lines:
       - label: Live
         links:
@@ -88,7 +106,6 @@ pieces:
     about: >-
       First performance: 21 August 2024, Studio Annette, Tel Aviv, by
       Stav Gilitchensky (cello) and Eden Azoulay (piano).
-      Earlier title: Duo per Cello e Piano.
     lines:
       - links:
           - {text: "Video", yt: tug_o-w0BYg}
@@ -105,6 +122,7 @@ pieces:
     lines:
       - links:
           - {text: "Video", yt: XmI_Zh2e0AM}
+          - {text: "the piano part alone, played by me (video)", yt: R-QjPtZeiPQ}
     flag: You asked to be reminded about possibly removing this video.
 
   # ---------------- Compositions: scores only ----------------
@@ -149,6 +167,28 @@ pieces:
           - {text: "No. 4", score: four-etudes-4.pdf}
 
   # ---------------- Performances (as pianist) ----------------
+  - title: "Anvil Chorus, from Il Trovatore"
+    composer: Giuseppe Verdi
+    section: Performances
+    about: >-
+      Music program evening of Metro-West High School, Ra'anana, 2013.
+    lines:
+      - links:
+          - {text: "Video", yt: 6EtRM9K4oVo}
+    flag: What was your part in this performance (arrangement, piano)?
+
+  - title: Getting Used to the Dark
+    composer: Omer Deutch
+    section: Performances
+    about: >-
+      First performance: 28 May 2014, Metro-West High School, Ra'anana, by
+      Amit Hofri (flute), Ilana Goldman (clarinet), Amitai Bloch (violin),
+      Anya Sharf (cello), me (piano) and Ronnie Abelha (percussion), conducted
+      by the composer. Guidance: Jonathan Keren.
+    lines:
+      - links:
+          - {text: "Video", yt: jNetsMjqenE}
+
   - title: "Two Songs for Alto, Viola and Piano, Op. 91"
     composer: Johannes Brahms
     section: Performances
@@ -184,6 +224,36 @@ pieces:
       - links:
           - {text: "Video", yt: cHk4Pi_CpJg, t: 46}
 
+  - title: "Piano Concerto No. 24 in C minor"
+    composer: Wolfgang Amadeus Mozart
+    section: Performances
+    about: >-
+      Played by me and <a href="https://www.raananamusic.com/ina-rubin.html">Ina Rubin</a>.
+      Ra'anana Music Center, 22 September 2014.
+    lines:
+      - links:
+          - {text: "Video", yt: L5YckYW-FAA}
+
+  - title: "Le Tombeau de Couperin"
+    composer: Maurice Ravel
+    section: Performances
+    about: >-
+      Ra'anana Music Center, 31 May 2016.
+    lines:
+      - label: Videos
+        links:
+          - {text: "Prélude, Forlane, Rigaudon", yt: BWHRhYCQ6Jg}
+          - {text: "Menuet", yt: wQLejbMg52U}
+
+  - title: "Scherzo No. 2 in B-flat minor, Op. 31"
+    composer: Frédéric Chopin
+    section: Performances
+    about: >-
+      Ra'anana Music Center, 22 September 2014.
+    lines:
+      - links:
+          - {text: "Video", yt: wLLLo3a3kTQ}
+
   - title: "Fairy Tale (Skazka) in B-flat minor, Op. 20, No. 1"
     composer: Nikolai Medtner
     section: Performances
@@ -193,3 +263,31 @@ pieces:
     lines:
       - links:
           - {text: "Video", yt: 8LMSAWfdkzM}
+
+  - title: "She'er (Jewish Wedding Dance)"
+    composer: Marc Lavry
+    section: Performances
+    about: >-
+      Ra'anana Music Center, February 2014.
+    lines:
+      - links:
+          - {text: "Video", yt: FQrPsYM2XXo}
+
+  - title: "Gigue, from Suite No. 5 in G major"
+    composer: Johann Sebastian Bach
+    section: Performances
+    about: >-
+      Ra'anana Music Center, January 2013.
+    lines:
+      - links:
+          - {text: "Video", yt: YTLHzwOt9sw}
+
+  - title: "Nocturne in E minor, Op. 72, No. 1"
+    composer: Frédéric Chopin
+    section: Performances
+    about: >-
+      A concert for the 200th anniversary of Chopin's birth, Ra'anana
+      Conservatory, 25 November 2010.
+    lines:
+      - links:
+          - {text: "Video", yt: CBF0yJvW6i4}

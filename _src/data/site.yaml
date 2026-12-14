@@ -28,6 +28,15 @@ address: Faculty of Mathematics and Computer Science, Weizmann Institute of Scie
 
 links:
   - {label: arXiv, url: "https://arxiv.org/search/?searchtype=author&query=Shomroni%2C+Yotam"}
+  - {label: YouTube, url: "https://www.youtube.com/@yotamshomroni"}
+
+youtube: "https://www.youtube.com/@yotamshomroni"
+music_photo:
+  file: playing-ravel-2016.jpg
+  alt: "Yotam Shomroni playing the piano"
+  caption: "Playing Ravel's Le Tombeau de Couperin, Ra'anana Music Center, 2016 (a frame from the video)."
+  w: 800
+  h: 450
 
 puzzles_intro: |
   <p>There are many good puzzle websites, for example <a href="https://www.brand.site.co.il/riddles/">Using your Head is Permitted</a>, IBM's <a href="https://www.research.ibm.com/ponder/">Ponder This</a>, <a href="https://www.janestreet.com/puzzles/">Jane Street's puzzles</a>, <a href="https://projecteuler.net/">Project Euler</a>, the <a href="https://kskedlaya.org/putnam-archive/">Putnam archive</a>, Erich Friedman's <a href="https://erich-friedman.github.io/mathmagic/">Math Magic</a> and CMU's <a href="https://www.cs.cmu.edu/puzzle/">Puzzle Toad</a>. But I found few puzzles in algebra and group theory, so I collected here some nice ones that I saw in different places.</p>
