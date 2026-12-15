@@ -180,7 +180,9 @@ h2 {
   .flag { color: #f3cf7a; }
 }
 .ai { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin: 0.15rem 0 0; }
-.ai-pct { display: inline-block; min-width: 2.9em; font-weight: 600; color: var(--fg); }
+.ai-dot { display: inline-block; width: 0.72em; height: 0.72em; border-radius: 50%; margin-right: 0.4em; vertical-align: -0.04em; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.28); }
+.ai-legend { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin: 0 0 0.8rem; }
+.ai-legend .ai-dot { margin-left: 0.15em; margin-right: 0.25em; }
 
 /* home portrait: small, beside the text */
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -197,7 +199,17 @@ h2 {
 .tg-title { font-style: italic; margin: 0 0 0.2rem; }
 .tgroup .talklist li { border-top: none; padding: 0.15rem 0; }
 
-.music-intro { margin: 0 0 0.4rem; }
-.music-photo { margin: 0.2rem 0 0.8rem; }
-.music-photo img { display: block; width: 100%; max-width: 420px; height: auto; border-radius: 4px; }
-.music-photo figcaption { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+.music-head { overflow: hidden; }
+.music-head h1 { margin-bottom: 0.2rem; }
+.music-intro { margin: 0 0 0.4rem; font-family: var(--sans); font-size: 0.9rem; color: var(--muted); }
+.music-photo { float: right; width: 128px; margin: 0.3rem 0 0.4rem 1.2rem; }
+.music-photo img { display: block; width: 100%; height: auto; border-radius: 4px; opacity: 0.92; }
+.music-photo figcaption { font-family: var(--sans); font-size: 0.72rem; line-height: 1.3; color: var(--muted); margin-top: 0.2rem; }
+@media (max-width: 34rem) { .music-photo { width: 96px; margin-left: 0.8rem; } }
+.rec video { display: block; max-width: 100%; max-height: 70vh; margin: 0.25rem 0 0.4rem; border-radius: 4px; background: #000; }
+.perf { list-style: none; padding: 0; margin: 0.3rem 0 0; font-size: 0.93rem; line-height: 1.45; }
+.perf li { display: grid; grid-template-columns: 9em 1fr; column-gap: 0.6em; padding: 0.3rem 0; border-top: 1px solid var(--rule); }
+.perf li:first-child { border-top: 0; }
+.perf .pdate { font-family: var(--sans); font-size: 0.82rem; color: var(--muted); padding-top: 0.12rem; }
+.perf .plinks { font-family: var(--sans); font-size: 0.84rem; white-space: nowrap; }
+@media (max-width: 34rem) { .perf li { grid-template-columns: 1fr; } .perf .plinks { white-space: normal; } }

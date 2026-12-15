@@ -1,13 +1,15 @@
 # Pieces shown on the Music page, in the order they appear.
-# Order: performed pieces before score-only pieces; inside each group,
-# pieces for more players come first.
+# Compositions: performed pieces before score-only pieces; inside each
+# group, pieces for more players come first.
+# Performances: sorted by date by the build script.
 # Fields:
 #   title, title_he (optional), section (Compositions or Performances)
-#   composer (Performances only), year, forces
+#   year, forces
 #   about: HTML shown under the title
 #   lines: list of {label (optional), links: [...]}; a link is one of
 #     {text, yt: video id, t: start second (optional)}
 #     {text, audio: file in files/music/audio/}
+#     {text, video: file in files/music/video/}
 #     {text, score: file in files/music/scores/}
 #     {text, url}
 #   flag: a private reminder; it is NOT shown on the site
@@ -39,24 +41,6 @@ pieces:
           - {text: "live audio", audio: nightingale-breakdown.mp3}
           - {text: "score of The Breakdown and the Repair", score: nightingale-breakdown-and-repair.pdf}
     flag: Is the Aria of the Mechanical Nightingale also in the YouTube videos? If yes, at what time?
-
-  - title: El Tiempo Pasa
-    title_he: גשם בעתו
-    section: Compositions
-    year: 2014
-    forces: arrangement for two singers, winds, guitars, piano and drums
-    about: >-
-      An arrangement that merges two songs in different languages, Geshem Be'ito
-      (Hebrew) and Años (Spanish), into one jazz atmosphere. Guidance: Yair Laron.
-      Performed by Yael Edut (Hebrew
-      vocals), Vivian Morad (Spanish vocals), Eden Brandt (flute), Itamar Solomon
-      (trumpet), Ido Montaniez (soprano saxophone), Omri Abulafia (alto saxophone),
-      Neta Ben Yair (tenor saxophone), Aviel Kariv (electric guitar), Amit Hofri
-      (acoustic guitar), Rotem Cohen (bass guitar), me (piano) and Yarin Nissim (drums).
-    lines:
-      - links:
-          - {text: "Video", yt: yeY7jiE1jpQ}
-    flag: Hebrew names transliterated by Claude from the YouTube description; check the spelling.
 
   - title: Coconut Flavor
     section: Compositions
@@ -125,6 +109,25 @@ pieces:
           - {text: "the piano part alone, played by me (video)", yt: R-QjPtZeiPQ}
     flag: You asked to be reminded about possibly removing this video.
 
+  - title: Na Na Banana
+    section: Compositions
+    year: 2023–25
+    forces: harpsichord; also a version for piano
+    about: >-
+      The harpsichord version was written for Eden Azoulay and the piano
+      version for Hagai Yodan. Only the first part is the same in both.
+      Played by Eden Azoulay (harpsichord) at a concert in February 2025.
+    lines:
+      - label: Harpsichord
+        links:
+          - {text: "video", video: na-na-banana-harpsichord-2025.mp4}
+          - {text: "audio", audio: na-na-banana-harpsichord-2025.mp3}
+          - {text: "score", score: na-na-banana-harpsichord.pdf}
+      - label: Piano version
+        links:
+          - {text: "score", score: na-na-banana-piano.pdf}
+    flag: Add Hagai Yodan's recording of the piano version (the take you chose).
+
   # ---------------- Compositions: scores only ----------------
   - title: Red Sunrise
     section: Compositions
@@ -167,127 +170,103 @@ pieces:
           - {text: "No. 4", score: four-etudes-4.pdf}
 
   # ---------------- Performances (as pianist) ----------------
-  - title: "Anvil Chorus, from Il Trovatore"
-    composer: Giuseppe Verdi
-    section: Performances
-    about: >-
-      Music program evening of Metro-West High School, Ra'anana, 2013.
-    lines:
-      - links:
-          - {text: "Video", yt: 6EtRM9K4oVo}
-    flag: What was your part in this performance (arrangement, piano)?
-
-  - title: Getting Used to the Dark
-    composer: Omer Deutch
-    section: Performances
-    about: >-
-      First performance: 28 May 2014, Metro-West High School, Ra'anana, by
-      Amit Hofri (flute), Ilana Goldman (clarinet), Amitai Bloch (violin),
-      Anya Sharf (cello), me (piano) and Ronnie Abelha (percussion), conducted
-      by the composer. Guidance: Jonathan Keren.
-    lines:
-      - links:
-          - {text: "Video", yt: jNetsMjqenE}
-
-  - title: "Two Songs for Alto, Viola and Piano, Op. 91"
-    composer: Johannes Brahms
-    section: Performances
-    about: >-
-      Yaffa Krindel (alto), Yoni Gertner (viola) and me (piano).
-      Tel Aviv, 10 April 2022.
-    lines:
-      - label: Videos
-        links:
-          - {text: "No. 1, Gestillte Sehnsucht", yt: g083gL0dLGA}
-          - {text: "No. 2, Geistliches Wiegenlied", yt: 5EGMGgZcjwE}
-
-  - title: "Four Poems for Voice, Viola and Piano, Op. 5 (two of the songs)"
-    composer: Charles Martin Loeffler
-    section: Performances
-    about: >-
-      Yaffa Krindel (alto), Yoni Gertner (viola) and me (piano).
-      Tel Aviv, 27 May 2022.
-    lines:
-      - label: Videos
-        links:
-          - {text: "No. 2, Dansons la gigue!", yt: SPtyUhLMX84}
-          - {text: "No. 4, Sérénade", yt: Qbgjtx9OM7g}
-
-  - title: "Piano Concerto in A minor, Op. 16, first movement"
-    title_url: "https://en.wikipedia.org/wiki/Piano_Concerto_(Grieg)"
-    composer: Edvard Grieg
-    section: Performances
-    about: >-
-      Played by me and <a href="https://www.raananamusic.com/ina-rubin.html">Ina Rubin</a>.
-      Ra'anana Music Center, 31 July 2016.
-    lines:
-      - links:
-          - {text: "Video", yt: cHk4Pi_CpJg, t: 46}
-
-  - title: "Piano Concerto No. 24 in C minor"
-    composer: Wolfgang Amadeus Mozart
-    section: Performances
-    about: >-
-      Played by me and <a href="https://www.raananamusic.com/ina-rubin.html">Ina Rubin</a>.
-      Ra'anana Music Center, 22 September 2014.
-    lines:
-      - links:
-          - {text: "Video", yt: L5YckYW-FAA}
-
-  - title: "Le Tombeau de Couperin"
-    composer: Maurice Ravel
-    section: Performances
-    about: >-
-      Ra'anana Music Center, 31 May 2016.
-    lines:
-      - label: Videos
-        links:
-          - {text: "Prélude, Forlane, Rigaudon", yt: BWHRhYCQ6Jg}
-          - {text: "Menuet", yt: wQLejbMg52U}
-
-  - title: "Scherzo No. 2 in B-flat minor, Op. 31"
+  # Shown as one compact list, sorted by date (oldest first).
+  # Fields: date (YYYY-MM-DD or YYYY-MM), composer, title, title_url (optional),
+  #   note (HTML: who and where), links (as above).
+  - section: Performances
+    date: 2010-11-25
     composer: Frédéric Chopin
-    section: Performances
-    about: >-
-      Ra'anana Music Center, 22 September 2014.
-    lines:
-      - links:
-          - {text: "Video", yt: wLLLo3a3kTQ}
+    title: "Nocturne in E minor, Op. 72, No. 1"
+    note: "Concert for the 200th anniversary of Chopin's birth, Ra'anana Conservatory."
+    links:
+      - {text: "video", yt: CBF0yJvW6i4}
 
-  - title: "Fairy Tale (Skazka) in B-flat minor, Op. 20, No. 1"
-    composer: Nikolai Medtner
-    section: Performances
-    about: >-
-      Completed in 1909 and published in 1910. Played by me at the Ra'anana
-      Music Center, February 2014.
-    lines:
-      - links:
-          - {text: "Video", yt: 8LMSAWfdkzM}
-
-  - title: "She'er (Jewish Wedding Dance)"
-    composer: Marc Lavry
-    section: Performances
-    about: >-
-      Ra'anana Music Center, February 2014.
-    lines:
-      - links:
-          - {text: "Video", yt: FQrPsYM2XXo}
-
-  - title: "Gigue, from Suite No. 5 in G major"
+  - section: Performances
+    date: 2013-01
     composer: Johann Sebastian Bach
-    section: Performances
-    about: >-
-      Ra'anana Music Center, January 2013.
-    lines:
-      - links:
-          - {text: "Video", yt: YTLHzwOt9sw}
+    title: "Gigue, from Suite No. 5 in G major"
+    note: "Ra'anana Music Center."
+    links:
+      - {text: "video", yt: YTLHzwOt9sw}
 
-  - title: "Nocturne in E minor, Op. 72, No. 1"
+  - section: Performances
+    date: 2014-02
+    composer: Nikolai Medtner
+    title: "Fairy Tale (Skazka) in B-flat minor, Op. 20, No. 1"
+    note: "Ra'anana Music Center."
+    links:
+      - {text: "video", yt: 8LMSAWfdkzM}
+
+  - section: Performances
+    date: 2014-02
+    composer: Marc Lavry
+    title: "She'er (Jewish Wedding Dance)"
+    note: "Ra'anana Music Center."
+    links:
+      - {text: "video", yt: FQrPsYM2XXo}
+
+  - section: Performances
+    date: 2014-05-28
+    composer: Omer Deutch
+    title: Getting Used to the Dark
+    note: >-
+      Sextet: Amit Hofri, Ilana Goldman, Amitai Bloch, Anya Sharf, me (piano) and
+      Ronnie Abelha, conducted by the composer. Metro-West High School, Ra'anana.
+    links:
+      - {text: "video", yt: jNetsMjqenE}
+
+  - section: Performances
+    date: 2014-09-22
+    composer: Wolfgang Amadeus Mozart
+    title: "Piano Concerto No. 24 in C minor"
+    note: >-
+      With <a href="https://www.raananamusic.com/ina-rubin.html">Ina Rubin</a>.
+      Ra'anana Music Center.
+    links:
+      - {text: "video", yt: L5YckYW-FAA}
+
+  - section: Performances
+    date: 2014-09-22
     composer: Frédéric Chopin
-    section: Performances
-    about: >-
-      A concert for the 200th anniversary of Chopin's birth, Ra'anana
-      Conservatory, 25 November 2010.
-    lines:
-      - links:
-          - {text: "Video", yt: CBF0yJvW6i4}
+    title: "Scherzo No. 2 in B-flat minor, Op. 31"
+    note: "Ra'anana Music Center."
+    links:
+      - {text: "video", yt: wLLLo3a3kTQ}
+
+  - section: Performances
+    date: 2016-05-31
+    composer: Maurice Ravel
+    title: "Le Tombeau de Couperin"
+    note: "Ra'anana Music Center."
+    links:
+      - {text: "Prélude, Forlane, Rigaudon", yt: BWHRhYCQ6Jg}
+      - {text: "Menuet", yt: wQLejbMg52U}
+
+  - section: Performances
+    date: 2016-07-31
+    composer: Edvard Grieg
+    title: "Piano Concerto in A minor, Op. 16, first movement"
+    title_url: "https://en.wikipedia.org/wiki/Piano_Concerto_(Grieg)"
+    note: >-
+      With <a href="https://www.raananamusic.com/ina-rubin.html">Ina Rubin</a>.
+      Ra'anana Music Center.
+    links:
+      - {text: "video", yt: cHk4Pi_CpJg, t: 46}
+
+  - section: Performances
+    date: 2022-04-10
+    composer: Johannes Brahms
+    title: "Two Songs for Alto, Viola and Piano, Op. 91"
+    note: "With Yaffa Krindel (alto) and Yoni Gertner (viola). Tel Aviv."
+    links:
+      - {text: "No. 1", yt: g083gL0dLGA}
+      - {text: "No. 2", yt: 5EGMGgZcjwE}
+
+  - section: Performances
+    date: 2022-05-27
+    composer: Charles Martin Loeffler
+    title: "Four Poems for Voice, Viola and Piano, Op. 5 (Nos. 2 and 4)"
+    note: "With Yaffa Krindel (alto) and Yoni Gertner (viola). Tel Aviv."
+    links:
+      - {text: "No. 2", yt: SPtyUhLMX84}
+      - {text: "No. 4", yt: Qbgjtx9OM7g}

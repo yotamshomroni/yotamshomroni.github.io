@@ -19,16 +19,24 @@ SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
 DATA = os.path.join(SRC, "data")
 
-# key: (rough share of the work done by AI, description)
+# key: (rough share of the work done by AI, from 0 to 1; description).
+# The share sets the colour of the small disc shown before the description
+# (green = 0, yellow = 0.5, red = 1). The number itself is not shown.
 AI_LABELS = {
-    "none": ("0%", "AI use: none."),
-    "referee": ("<1%", "AI use: language editing after the referee reports."),
-    "editing": ("~1%", "AI use: language editing only; no mathematical contribution."),
-    "minor": ("~5%", "AI use: language editing and minor mathematical improvements or fixes."),
-    "minor-proof": ("~10%", "AI use: language editing, minor mathematical improvements or fixes, and part of the proof of the convergence rate."),
-    "theorem": ("30%", "AI use: language editing, and one full theorem."),
-    "generated": ("100%", "AI use: the paper is entirely AI-generated."),
+    "none": (0.0, "AI use: none."),
+    "referee": (0.005, "AI use: language editing after the referee reports."),
+    "editing": (0.01, "AI use: language editing only; no mathematical contribution."),
+    "minor": (0.05, "AI use: language editing and minor mathematical improvements or fixes."),
+    "minor-proof": (0.10, "AI use: language editing, minor mathematical improvements or fixes, and part of the proof of the convergence rate."),
+    "theorem": (0.30, "AI use: language editing, and one full theorem."),
+    "generated": (1.0, "AI use: the paper is entirely AI-generated."),
 }
+
+
+def ai_colour(share):
+    """Hue 120 (pure green) at 0, 60 (pure yellow) at 0.5, 0 (pure red) at 1."""
+    return f"hsl({round(120 * (1 - share))}, 100%, 50%)"
+
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
@@ -171,8 +179,8 @@ class Site:
         a = p.get("ai")
         if a not in AI_LABELS:
             return ""
-        pct, text = AI_LABELS[a]
-        return f'<p class="ai"><span class="ai-pct">{esc(pct)}</span> {esc(text)}</p>'
+        share, text = AI_LABELS[a]
+        return f'<p class="ai"><span class="ai-dot" style="background:{ai_colour(share)}" aria-hidden="true"></span>{esc(text)}</p>'
 
     def visible(self, items):
         return [p for p in items if self.preview or not p.get("draft")]
@@ -238,8 +246,12 @@ class Site:
             prep += (f'<article class="paper"><h3>{p["title"]}{self.badge(p)}</h3><p class="meta">{self.authors(p)}</p>{self.ai_html(p)}'
                      f'{"<details class=\"talks\"><summary>Talks (" + str(len(talks)) + ")</summary><ul>" + items + "</ul></details>" if talks else ""}'
                      f'</article>')
+        dot = lambda x: f'<span class="ai-dot" style="background:{ai_colour(x)}" aria-hidden="true"></span>'
+        legend = (f'<p class="ai-legend">The colored disc before each &ldquo;AI use&rdquo; line shows roughly how much '
+                  f'of the work was done by AI: {dot(0)}none, {dot(0.5)}about half, {dot(1)}all of it.</p>')
         body = f"""
 <h1>Research</h1>
+{legend}
 <section>
   <h2>Papers and preprints</h2>
   {papers}
@@ -283,6 +295,9 @@ class Site:
             src = f'../files/music/audio/{esc(x["audio"])}'
             return (f'<a class="aud" href="{src}">{text}</a> '
                     f'<span class="dl">(<a href="{src}" download>MP3</a>)</span>')
+        if x.get("video"):
+            src = f'../files/music/video/{esc(x["video"])}'
+            return f'<a class="vid" href="{src}">{text}</a>'
         if x.get("score"):
             return f'<a href="../files/music/scores/{esc(x["score"])}">{text}</a> <span class="dl">(PDF)</span>'
         return f'<a href="{esc(x["url"])}">{text}</a>'
@@ -305,24 +320,38 @@ class Site:
         flag = f'<p class="flag">{esc(p["flag"])}</p>' if draft and p.get("flag") else ""
         return f'<article class="piece"><h3>{title}{meta_html}{badge}</h3>{flag}{about}{recs}</article>'
 
+    def perf_html(self, p, draft):
+        title = esc(p["title"])
+        if p.get("title_url"):
+            title = f'<a href="{esc(p["title_url"])}">{title}</a>'
+        note = f' {p["note"]}' if p.get("note") else ""
+        links = " · ".join(self.rec_link(x) for x in p.get("links") or [])
+        badge = ' <span class="draft">Draft, preview only</span>' if draft else ""
+        return (f'<li><span class="pdate">{esc(fmt_date(p["date"]))}</span> '
+                f'<span class="pbody"><span class="pwork">{esc(p["composer"])}: <i>{title}</i>.</span>{note} '
+                f'<span class="plinks">{links}</span>{badge}</span></li>')
+
     def music_page(self):
         items = [(p, False) for p in (self.music.get("pieces") or [])]
         items += [(p, True) for p in (self.drafts.get("pieces") or [])]
-        heads = {"Compositions": "Compositions and arrangements", "Performances": "Performances (as pianist)"}
         sections = []
-        for sec in ["Compositions", "Performances"]:
-            arts = [self.piece_html(p, d) for p, d in items if p.get("section", "Compositions") == sec]
-            if arts:
-                sections.append(f'<section class="music"><h2>{heads[sec]}</h2>{"".join(arts)}</section>')
+        comps = [self.piece_html(p, d) for p, d in items if p.get("section", "Compositions") == "Compositions"]
+        if comps:
+            sections.append(f'<section class="music"><h2>Compositions</h2>{"".join(comps)}</section>')
+        perfs = sorted([(p, d) for p, d in items if p.get("section") == "Performances"], key=lambda x: str(x[0]["date"]))
+        if perfs:
+            lis = "".join(self.perf_html(p, d) for p, d in perfs)
+            sections.append(f'<section class="music"><h2>Performances (as pianist)</h2><ul class="perf">{lis}</ul></section>')
         content = "".join(sections) if sections else '<p class="lead">Recordings and scores will appear here soon.</p>'
         yt = self.site.get("youtube")
-        intro = f'<p class="music-intro">More videos on my <a href="{esc(yt)}">YouTube channel</a>.</p>' if yt else ""
+        intro = f'More videos on my <a href="{esc(yt)}">YouTube channel</a>.' if yt else ""
         photo = self.site.get("music_photo")
         fig = (f'<figure class="music-photo"><img src="../assets/img/{esc(photo["file"])}" alt="{esc(photo.get("alt", ""))}" '
-               f'width="{photo.get("w", 640)}" height="{photo.get("h", 360)}">'
+               f'width="{photo.get("w", 640)}" height="{photo.get("h", 360)}" loading="lazy">'
                + (f'<figcaption>{esc(photo["caption"])}</figcaption>' if photo.get("caption") else "")
                + '</figure>') if photo else ""
-        body = f"<h1>Music</h1>\n{fig}{intro}\n{content}"
+        head = f'<div class="music-head">{fig}<h1>Music</h1><p class="music-intro">{intro}</p></div>'
+        body = f"{head}\n{content}"
         self.write("music", body, "Music", 1, "music")
 
     def puzzles_pages(self):
