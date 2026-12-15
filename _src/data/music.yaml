@@ -116,7 +116,8 @@ pieces:
     about: >-
       The harpsichord version was written for Eden Azoulay and the piano
       version for Hagai Yodan. Only the first part is the same in both.
-      Played by Eden Azoulay (harpsichord) at a concert in February 2025.
+      Recordings: Hagai Yodan (piano), September 2024; Eden Azoulay
+      (harpsichord), at a concert in February 2025.
     lines:
       - label: Harpsichord
         links:
@@ -125,8 +126,8 @@ pieces:
           - {text: "score", score: na-na-banana-harpsichord.pdf}
       - label: Piano version
         links:
+          - {text: "audio", audio: na-na-banana-piano-hagai-yodan-2024.mp3}
           - {text: "score", score: na-na-banana-piano.pdf}
-    flag: Add Hagai Yodan's recording of the piano version (the take you chose).
 
   # ---------------- Compositions: scores only ----------------
   - title: Red Sunrise
