@@ -238,7 +238,11 @@ class Site:
         self.write("", body, s["name"], 0, "", description=f"{s['name']}, mathematician at the Weizmann Institute of Science.")
 
     def research_page(self):
-        papers = "".join(self.paper_html(p) for p in self.visible(self.research.get("papers", [])))
+        allp = self.visible(self.research.get("papers", []))
+        is_pub = lambda p: any(v.get("journal") for v in p.get("versions", []))
+        newest = lambda ps: sorted(ps, key=lambda p: str(p.get("date", "")), reverse=True)
+        published = "".join(self.paper_html(p) for p in newest([p for p in allp if is_pub(p)]))
+        preprints = "".join(self.paper_html(p) for p in newest([p for p in allp if not is_pub(p)]))
         prep = ""
         for p in self.visible(self.research.get("in_preparation", [])):
             talks = self.talks_for(p["id"])
@@ -252,10 +256,8 @@ class Site:
         body = f"""
 <h1>Research</h1>
 {legend}
-<section>
-  <h2>Papers and preprints</h2>
-  {papers}
-</section>
+{'<section><h2>Published papers</h2>' + published + '</section>' if published else ''}
+{'<section><h2>Preprints</h2>' + preprints + '</section>' if preprints else ''}
 {'<section><h2>In preparation</h2>' + prep + '</section>' if prep else ''}
 """
         self.write("research", body, "Research", 1, "research")

@@ -1,11 +1,17 @@
-# Papers, newest first. Fields:
+# Papers. The research page shows published papers first, then preprints,
+# each group newest first by "date" (equal dates keep the order below).
+# Fields:
 #   id: short name used by the talks below
 #   title, coauthors (list), note (optional line under the authors)
-#   versions: list of {label, year, url}: the arXiv version and the journal version
+#   versions: list of {label, year, url}: the preprint and the journal version;
+#     mark the journal version with journal: true (this makes the paper "published")
+#   date: for a published paper, the date the journal version appeared online;
+#     for a preprint, the date it was posted (YYYY-MM-DD or YYYY-MM)
 #   ai: none | referee | editing | minor | minor-proof | theorem | generated  (see build.py AI_LABELS)
 
 papers:
   - id: expansion-powers
+    date: 2026-11
     ai: minor
     title: Expansion in powers of simple groups of Lie type
     coauthors: [Alexander Lubotzky]
@@ -13,6 +19,7 @@ papers:
       - {label: arXiv, year: 2026, url: "https://arxiv.org/abs/2611.21492"}
 
   - id: suzuki
+    date: 2026-11
     ai: generated
     title: Expansion in powers of Suzuki groups
     coauthors: []
@@ -20,6 +27,7 @@ papers:
       - {label: Hexagon, year: 2026, url: "https://hexagonmath.org/2611.00943v1"}
 
   - id: phn
+    date: 2025-12
     ai: minor
     title: Probabilistic Hanna Neumann Conjectures
     coauthors: []
@@ -27,6 +35,7 @@ papers:
       - {label: arXiv, year: 2025, url: "https://arxiv.org/abs/2601.00053"}
 
   - id: stable-invariants-2
+    date: 2025-09
     ai: none
     title: "Stable Invariants of Words from Random Matrices II: Formulas and Extensions"
     coauthors: [Doron Puder]
@@ -34,37 +43,41 @@ papers:
       - {label: arXiv, year: 2025, url: "https://arxiv.org/abs/2509.17271"}
 
   - id: stable-invariants-1
+    date: 2026-12-09
     ai: referee
     title: Stable Invariants of Words from Random Matrices
     coauthors: [Doron Puder]
     note: With an appendix joint with Danielle Ernst-West and Matan Seidel.
     versions:
       - {label: arXiv, year: 2023, url: "https://arxiv.org/abs/2311.17733"}
-      - {label: "Forum of Mathematics, Sigma", year: 2026, url: "https://doi.org/10.1017/fms.2026.10304"}
+      - {label: "Forum of Mathematics, Sigma 14, e171", year: 2026, url: "https://doi.org/10.1017/fms.2026.10304", journal: true}
 
   - id: wreath-2
+    date: 2026-12-03
     ai: referee
     title: Word Measures on Wreath Products II
     coauthors: []
     versions:
       - {label: arXiv, year: 2023, url: "https://arxiv.org/abs/2311.11316"}
-      - {label: "Journal of the London Mathematical Society", year: 2026, url: "https://doi.org/10.1112/jlms.70774"}
-
-  - id: ring-stable-characters
-    ai: none
-    title: "The ring of stable characters over GL<sub>•</sub>(q)"
-    coauthors: [Danielle Ernst-West, Doron Puder]
-    versions:
-      - {label: arXiv, year: 2024, url: "https://arxiv.org/abs/2409.16571"}
-      - {label: "Journal of Algebra 682, 380–412", year: 2025, url: "https://doi.org/10.1016/j.jalgebra.2025.05.031"}
+      - {label: "Journal of the London Mathematical Society 114(6), e70774", year: 2026, url: "https://doi.org/10.1112/jlms.70774", journal: true}
 
   - id: wreath-1
+    date: 2025-07-30
     ai: none
     title: Word Measures on Wreath Products I
     coauthors: []
     versions:
       - {label: arXiv, year: 2023, url: "https://arxiv.org/abs/2305.11285"}
-      - {label: "Israel Journal of Mathematics 270, 131–184", year: 2025, url: "https://doi.org/10.1007/s11856-025-2776-4"}
+      - {label: "Israel Journal of Mathematics 270, 131–184", year: 2025, url: "https://doi.org/10.1007/s11856-025-2776-4", journal: true}
+
+  - id: ring-stable-characters
+    date: 2025-06-17
+    ai: none
+    title: "The ring of stable characters over GL<sub>•</sub>(q)"
+    coauthors: [Danielle Ernst-West, Doron Puder]
+    versions:
+      - {label: arXiv, year: 2024, url: "https://arxiv.org/abs/2409.16571"}
+      - {label: "Journal of Algebra 682, 380–412", year: 2025, url: "https://doi.org/10.1016/j.jalgebra.2025.05.031", journal: true}
 
 in_preparation:
   - id: freely-separated
