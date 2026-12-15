@@ -1,7 +1,7 @@
 # Pieces shown on the Music page, in the order they appear.
 # Compositions: performed pieces before score-only pieces; inside each
 # group, pieces for more players come first.
-# Performances: sorted by date by the build script.
+# Performances: sorted by date by the build script, newest first.
 # Fields:
 #   title, title_he (optional), section (Compositions or Performances)
 #   year, forces
@@ -170,7 +170,7 @@ pieces:
           - {text: "No. 4", score: four-etudes-4.pdf}
 
   # ---------------- Performances (as pianist) ----------------
-  # Shown as one compact list, sorted by date (oldest first).
+  # Shown as one compact list, sorted by date (newest first).
   # Fields: date (YYYY-MM-DD or YYYY-MM), composer, title, title_url (optional),
   #   note (HTML: who and where), links (as above).
   - section: Performances

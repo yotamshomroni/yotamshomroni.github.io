@@ -338,7 +338,7 @@ class Site:
         comps = [self.piece_html(p, d) for p, d in items if p.get("section", "Compositions") == "Compositions"]
         if comps:
             sections.append(f'<section class="music"><h2>Compositions</h2>{"".join(comps)}</section>')
-        perfs = sorted([(p, d) for p, d in items if p.get("section") == "Performances"], key=lambda x: str(x[0]["date"]))
+        perfs = sorted([(p, d) for p, d in items if p.get("section") == "Performances"], key=lambda x: str(x[0]["date"]), reverse=True)
         if perfs:
             lis = "".join(self.perf_html(p, d) for p, d in perfs)
             sections.append(f'<section class="music"><h2>Performances (as pianist)</h2><ul class="perf">{lis}</ul></section>')
