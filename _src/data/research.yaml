@@ -22,7 +22,7 @@ papers:
     date: 2026-11
     ai: generated
     title: Expansion in powers of Suzuki groups
-    coauthors: []
+    coauthors: [Alexander Lubotzky]
     versions:
       - {label: Hexagon, year: 2026, url: "https://hexagonmath.org/2611.00943v1"}
 
